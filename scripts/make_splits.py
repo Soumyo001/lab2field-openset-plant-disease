@@ -45,11 +45,12 @@ def fold_of(labels, groups, seed):
 
 def assign_labels(counts, frac, rng):
     """Put whole labels on 'field_dev' or 'field_test' so dev gets ~frac of the images.
-    Largest labels first (random order among equal sizes); each label goes to the side
-    that brings the dev total closer to the target."""
-    labels = sorted(counts)
+    Labels are visited in RANDOM order: visiting largest-first filled the dev target with
+    the 2-3 biggest labels, which in PlantWild are mostly 'healthy' classes (dev far-unknown
+    was 97.8% healthy vs 41.6% in test). Each label goes to the side that brings the dev
+    total closer to the target."""
+    labels = sorted(counts)                        # sorted first so the shuffle is reproducible
     rng.shuffle(labels)
-    labels.sort(key=lambda l: -counts[l])          # stable sort keeps the random tie order
     target, dev, side = frac * sum(counts.values()), 0, {}
     for l in labels:
         if abs(dev + counts[l] - target) < abs(dev - target):
@@ -88,11 +89,16 @@ def main():
         if r["split_group"] in pv_groups:
             r["drop_reason"] = "group_with_plantvillage"
 
-    # 3) unknown labels: whole labels go to dev OR test
+    # 3) unknown labels: whole labels go to dev OR test,
+    #    assigned separately for healthy-leaf labels and disease labels (stratified)
     label_side = {}
     for role in ("field_unknown_near", "field_unknown_far"):
-        counts = Counter(r["label"] for r in field if r["role"] == role and not r["drop_reason"])
-        side = assign_labels(counts, args.dev_frac, rng)
+        side = {}
+        for healthy in (True, False):
+            counts = Counter(r["label"] for r in field
+                             if r["role"] == role and not r["drop_reason"]
+                             and r["label"].endswith("__healthy") == healthy)
+            side.update(assign_labels(counts, args.dev_frac, rng))
         if set(side.values()) != {"field_dev", "field_test"}:
             raise SystemExit(f"{role}: one side got no labels")
         label_side.update(side)
@@ -169,6 +175,15 @@ def main():
         "split_x_dataset": table("split", "dataset"),
         "dropped": dict(Counter(f'{r["drop_reason"]} | {r["role"]}' for r in rows if r["drop_reason"])),
         "groups_forced_by_unknown_label": len(forced),
+        "unknown_balance": {
+            f"{role} | {s}": {
+                "labels": len({r["label"] for r in kept if r["role"] == role and r["split"] == s}),
+                "images": (n := sum(r["role"] == role and r["split"] == s for r in kept)),
+                "healthy_image_share": round(sum(r["role"] == role and r["split"] == s
+                                                 and r["label"].endswith("__healthy")
+                                                 for r in kept) / max(1, n), 3)}
+            for role in ("field_unknown_near", "field_unknown_far")
+            for s in ("field_dev", "field_test")},
         "unknown_labels": {
             s: {l: {"role": role_of[l], "n": unk_count[l]}
                 for l in sorted(label_side) if label_side[l] == s}
@@ -184,7 +199,7 @@ def main():
     }
     (out / "split_report.json").write_text(json.dumps(report, indent=2))
     for key in ("split_x_role", "dropped", "groups_forced_by_unknown_label",
-                "pv_labels_per_split", "pv_min_images_per_label"):
+            "unknown_balance", "pv_labels_per_split", "pv_min_images_per_label"):
         print(f"{key}: {report[key]}")
     print("leak checks: passed (split_group, dup_cluster, unknown-label disjointness)")
     print(f"Saved -> {out.resolve()}")
