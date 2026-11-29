@@ -38,7 +38,7 @@ from torch.utils.data import DataLoader
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # project root -> `import src`
 from src.data import ImageRows, eval_transform, known_classes, load_rows, train_transform  # noqa: E402
-
+from src.engine import build_model, run_eval  # noqa: E402
 
 def set_seed(seed):
     random.seed(seed)
@@ -63,33 +63,6 @@ def lr_lambda(total_steps, warmup_steps):
         t = (step - warmup_steps) / max(1, total_steps - warmup_steps)
         return 0.5 * (1 + math.cos(math.pi * t))
     return f
-
-
-@torch.no_grad()
-def run_eval(model, loader, device, amp, with_outputs=False):
-    """Returns (accuracy, nll) over samples with a known label, plus raw outputs if asked."""
-    model.eval()
-    logits_all, feats_all, y_all, idx_all = [], [], [], []
-    for x, y, idx in loader:
-        x = x.to(device, non_blocking=True).to(memory_format=torch.channels_last)
-        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
-            f = model.forward_head(model.forward_features(x), pre_logits=True)
-            logits = model.get_classifier()(f)
-        logits_all.append(logits.float().cpu())
-        y_all.append(y)
-        idx_all.append(idx)
-        if with_outputs:
-            feats_all.append(f.float().cpu())
-    logits, y = torch.cat(logits_all), torch.cat(y_all)
-    k = y >= 0
-    acc = (logits[k].argmax(1) == y[k]).float().mean().item() if k.any() else float("nan")
-    nll = F.cross_entropy(logits[k], y[k]).item() if k.any() else float("nan")
-    out = None
-    if with_outputs:
-        out = {"logits": logits.numpy(), "feats": torch.cat(feats_all).numpy().astype(np.float16),
-               "y": y.numpy(), "row": torch.cat(idx_all).numpy()}
-    return acc, nll, out
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -124,9 +97,7 @@ def main():
     if len(classes) != 38:
         raise SystemExit(f"expected 38 known classes, found {len(classes)}")
     class_to_idx = {c: i for i, c in enumerate(classes)}
-    extra = {"img_size": 224} if "vit" in args.model else {}
-    model = timm.create_model(args.model, pretrained=not args.no_pretrained,
-                              num_classes=len(classes), **extra)
+    model = build_model(args.model, len(classes), pretrained=not args.no_pretrained)
     cfg = timm.data.resolve_data_config({}, model=model)        # the backbone's own mean/std
     mean, std = cfg["mean"], cfg["std"]
     model = model.to(device).to(memory_format=torch.channels_last)
