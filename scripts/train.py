@@ -79,10 +79,13 @@ def main():
     ap.add_argument("--run-name", default=None)
     ap.add_argument("--no-pretrained", action="store_true", help="only for offline testing")
     ap.add_argument("--smoke", action="store_true", help="tiny subset, 1 epoch: checks the pipeline")
+    ap.add_argument("--freeze", action="store_true",
+    help="linear probe: backbone frozen (weights AND batch-norm statistics), only the head trains")
     args = ap.parse_args()
     if args.smoke:
         args.epochs = 1
-    run = args.run_name or f"{args.model}_s{args.seed}" + ("_smoke" if args.smoke else "")
+    run = args.run_name or (f"{args.model}{'_frozen' if args.freeze else ''}_s{args.seed}"
+                            + ("_smoke" if args.smoke else ""))
     out_dir, ckpt_dir = Path("results/step6/runs") / run, Path("checkpoints") / run
     out_dir.mkdir(parents=True, exist_ok=True)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -101,6 +104,11 @@ def main():
     cfg = timm.data.resolve_data_config({}, model=model)        # the backbone's own mean/std
     mean, std = cfg["mean"], cfg["std"]
     model = model.to(device).to(memory_format=torch.channels_last)
+    if args.freeze:
+        for p in model.parameters():
+            p.requires_grad = False
+        for p in model.get_classifier().parameters():
+            p.requires_grad = True
 
     # --- data ---
     def rows(split):
@@ -135,18 +143,24 @@ def main():
     config = {**vars(args), "run": run, "device": str(device), "classes": classes,
               "mean": list(mean), "std": list(std),
               "pretrained_tag": getattr(model, "pretrained_cfg", {}).get("tag"),
-              "n_train": len(train_rows), "n_val": len(val_rows)}
+              "n_train": len(train_rows), "n_val": len(val_rows),
+              "n_trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad)}
     (out_dir / "config.json").write_text(json.dumps(config, indent=2))
 
     history, best = [], None
     for epoch in range(1, args.epochs + 1):
-        model.train()
+        model.train(not args.freeze)        # frozen: eval mode, so batch-norm statistics never change
         t0, seen, loss_sum, correct = time.time(), 0, 0.0, 0
         for x, y, _ in train_loader:
             x = x.to(device, non_blocking=True).to(memory_format=torch.channels_last)
             y = y.to(device, non_blocking=True)
             with torch.autocast(device.type, dtype=torch.bfloat16, enabled=amp):
-                logits = model(x)
+                if args.freeze:
+                    with torch.no_grad():       # no gradients through the backbone: faster, less memory
+                        f = model.forward_head(model.forward_features(x), pre_logits=True)
+                    logits = model.get_classifier()(f)
+                else:
+                    logits = model(x)
                 loss = F.cross_entropy(logits, y)
             opt.zero_grad(set_to_none=True)
             loss.backward()
