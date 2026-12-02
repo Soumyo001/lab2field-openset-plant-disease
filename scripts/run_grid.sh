@@ -12,6 +12,7 @@ set -euo pipefail
 mkdir -p results/step6d_logs
 
 RUNS=(
+  "resnet50|"
   "convnext_tiny|"
   "vit_small_patch16_224|"
   "vit_small_patch14_dinov2|"
