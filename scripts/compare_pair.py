@@ -30,8 +30,13 @@ from scipy.stats import rankdata
 RUNS = Path("results/step6/runs")
 
 
+def run_dir(run):
+    """A run name under results/step6/runs, or a directory path (e.g. results/step10/agg/...)."""
+    return Path(run) if "/" in run else RUNS / run
+
+
 def load(run, split):
-    z = np.load(RUNS / run / f"outputs_{split}.npz")
+    z = np.load(run_dir(run) / f"outputs_{split}.npz")
     return {"path": z["path"].astype(str), "logits": z["logits"].astype(np.float64), "y": z["y"].astype(int)}
 
 
@@ -62,10 +67,11 @@ def main():
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--min-n", type=int, default=30)
+    ap.add_argument("--out-dir", default="results/step9")
     args = ap.parse_args()
 
-    classes = json.loads((RUNS / args.a / "config.json").read_text())["classes"]
-    if classes != json.loads((RUNS / args.b / "config.json").read_text())["classes"]:
+    classes = json.loads((run_dir(args.a) / "config.json").read_text())["classes"]
+    if classes != json.loads((run_dir(args.b) / "config.json").read_text())["classes"]:
         raise SystemExit("class lists differ between runs")
     crop_of = np.array([c.split("__")[0] for c in classes])
 
@@ -140,17 +146,21 @@ def main():
                 rows.append({"class": classes[c], "n": int(m.sum()), "a": acc_a, "b": acc_b, "diff": acc_b - acc_a})
         return sorted(rows, key=lambda r: r["diff"])
 
-    Va = load(args.a, "pv_val")
-    Vb = align(Va, load(args.b, "pv_val"))
-    pv = per_class(Va, Vb, 1)
-    print("\npv_val per-class accuracy, classes that changed by >= 1 pt (sorted):")
-    for r in pv:
-        if abs(r["diff"]) >= 0.01:
-            print(f"  {r['class']:40s} n={r['n']:4d}  {r['a']:.3f} -> {r['b']:.3f}  ({r['diff']:+.3f})")
-    for c in ("tomato__late_blight", "tomato__early_blight", "strawberry__leaf_scorch"):
-        r = next((r for r in pv if r["class"] == c), None)
-        if r:
-            print(f"  watch: {c:33s} n={r['n']:4d}  {r['a']:.3f} -> {r['b']:.3f}  ({r['diff']:+.3f})")
+    pv = []
+    if all((run_dir(r) / "outputs_pv_val.npz").is_file() for r in (args.a, args.b)):
+        Va = load(args.a, "pv_val")
+        Vb = align(Va, load(args.b, "pv_val"))
+        pv = per_class(Va, Vb, 1)
+        print("\npv_val per-class accuracy, classes that changed by >= 1 pt (sorted):")
+        for r in pv:
+            if abs(r["diff"]) >= 0.01:
+                print(f"  {r['class']:40s} n={r['n']:4d}  {r['a']:.3f} -> {r['b']:.3f}  ({r['diff']:+.3f})")
+        for c in ("tomato__late_blight", "tomato__early_blight", "strawberry__leaf_scorch"):
+            r = next((r for r in pv if r["class"] == c), None)
+            if r:
+                print(f"  watch: {c:33s} n={r['n']:4d}  {r['a']:.3f} -> {r['b']:.3f}  ({r['diff']:+.3f})")
+    else:
+        print("\n(pv_val outputs missing for one of the runs: pv_val per-class check skipped)")
 
     fd = per_class(A, B, args.min_n)
     print(f"\nfield_dev per-class accuracy (classes with >= {args.min_n} images), sorted by change:")
@@ -164,7 +174,7 @@ def main():
         print(f"  {classes[c]:40s} {top_a[c] / k.sum():.3f} -> {top_b[c] / k.sum():.3f}")
 
     result["pv_val_per_class"], result["field_per_class"] = pv, fd
-    out = Path("results/step9") / f"pair_{args.a}__vs__{args.b}.json"
+    out = Path(args.out_dir) / f"pair_{Path(args.a).name}__vs__{Path(args.b).name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2, default=float))
     print(f"\nSaved -> {out.resolve()}")
