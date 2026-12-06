@@ -39,6 +39,7 @@ from torch.utils.data import DataLoader
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # project root -> `import src`
 from src.data import ImageRows, eval_transform, known_classes, load_rows, train_transform  # noqa: E402
 from src.engine import build_model, run_eval  # noqa: E402
+from src.composite import CompositeRows, MaskBank  # noqa: E402
 
 def set_seed(seed):
     random.seed(seed)
@@ -81,11 +82,15 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="tiny subset, 1 epoch: checks the pipeline")
     ap.add_argument("--freeze", action="store_true",
     help="linear probe: backbone frozen (weights AND batch-norm statistics), only the head trains")
+    ap.add_argument("--composite-p", type=float, default=0.0,
+        help="Step 9b: probability of pasting a training leaf onto a new background (0 = off)")
+    ap.add_argument("--masks", default="results/step9/masks_pv_train.npz")
     args = ap.parse_args()
     if args.smoke:
         args.epochs = 1
-    run = args.run_name or (f"{args.model}{'_frozen' if args.freeze else ''}_s{args.seed}"
-                            + ("_smoke" if args.smoke else ""))
+    run = args.run_name or (f"{args.model}{'_frozen' if args.freeze else ''}"
+                            + (f"_comp{args.composite_p:g}" if args.composite_p > 0 else "")
+                            + f"_s{args.seed}" + ("_smoke" if args.smoke else ""))
     out_dir, ckpt_dir = Path("results/step6/runs") / run, Path("checkpoints") / run
     out_dir.mkdir(parents=True, exist_ok=True)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -123,7 +128,14 @@ def main():
                           persistent_workers=args.workers > 0)
 
     train_rows, val_rows = rows("pv_train"), rows("pv_val")
-    train_loader = loader(train_rows, train_transform(mean, std), True)
+    if args.composite_p > 0:
+        bank = MaskBank(args.masks)
+        train_ds = CompositeRows(train_rows, class_to_idx, train_transform(mean, std), bank, args.composite_p)
+        n_with_mask = sum(r["path"] in bank.index for r in train_rows)
+    else:
+        train_ds, n_with_mask = ImageRows(train_rows, class_to_idx, train_transform(mean, std)), 0
+    train_loader = DataLoader(train_ds, batch_size=args.batch, shuffle=True, drop_last=True,
+                              num_workers=args.workers, pin_memory=amp, persistent_workers=args.workers > 0)
     val_loader = loader(val_rows, eval_transform(mean, std), False)
 
     # --- sanity check: forward_head + classifier must equal the normal forward ---
@@ -144,7 +156,8 @@ def main():
               "mean": list(mean), "std": list(std),
               "pretrained_tag": getattr(model, "pretrained_cfg", {}).get("tag"),
               "n_train": len(train_rows), "n_val": len(val_rows),
-              "n_trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad)}
+              "n_trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad),
+              "n_train_with_mask": n_with_mask}
     (out_dir / "config.json").write_text(json.dumps(config, indent=2))
 
     history, best = [], None
