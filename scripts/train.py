@@ -85,10 +85,13 @@ def main():
     ap.add_argument("--composite-p", type=float, default=0.0,
         help="Step 9b: probability of pasting a training leaf onto a new background (0 = off)")
     ap.add_argument("--masks", default="results/step9/masks_pv_train.npz")
+    ap.add_argument("--init-from", default=None,
+        help="LP-FT: start from this run's best.pt (e.g. the frozen linear-probe run); full fine-tuning")
     args = ap.parse_args()
     if args.smoke:
         args.epochs = 1
     run = args.run_name or (f"{args.model}{'_frozen' if args.freeze else ''}"
+                            + ("_lpft" if args.init_from else "")
                             + (f"_comp{args.composite_p:g}" if args.composite_p > 0 else "")
                             + f"_s{args.seed}" + ("_smoke" if args.smoke else ""))
     out_dir, ckpt_dir = Path("results/step6/runs") / run, Path("checkpoints") / run
@@ -106,6 +109,14 @@ def main():
         raise SystemExit(f"expected 38 known classes, found {len(classes)}")
     class_to_idx = {c: i for i, c in enumerate(classes)}
     model = build_model(args.model, len(classes), pretrained=not args.no_pretrained)
+    if args.init_from:
+        src = Path("results/step6/runs") / args.init_from
+        src_cfg = json.loads((src / "config.json").read_text())
+        if src_cfg["model"] != args.model or src_cfg["classes"] != classes:
+            raise SystemExit("--init-from run has a different model or class list")
+        if args.freeze:
+            raise SystemExit("--init-from is for full fine-tuning (LP-FT); do not combine with --freeze")
+        model.load_state_dict(torch.load(Path("checkpoints") / args.init_from / "best.pt", map_location="cpu"))
     cfg = timm.data.resolve_data_config({}, model=model)        # the backbone's own mean/std
     mean, std = cfg["mean"], cfg["std"]
     model = model.to(device).to(memory_format=torch.channels_last)
@@ -145,6 +156,15 @@ def main():
         f0 = model.forward_head(model.forward_features(x0), pre_logits=True)
         if not torch.allclose(model.get_classifier()(f0), model(x0), atol=1e-4):
             raise SystemExit("feature/logit split does not reproduce model(x)")
+        # --- LP-FT sanity: the loaded weights must reproduce the linear probe's pv_val accuracy ---
+        init_val_acc = None
+        if args.init_from:
+            init_val_acc, init_val_nll, _ = run_eval(model, val_loader, device, amp)
+            lp_best = json.loads((Path("results/step6/runs") / args.init_from / "history.json").read_text())["best"]
+            print(f"init from {args.init_from}: pv_val acc {init_val_acc:.4f} nll {init_val_nll:.4f} "
+                  f"(linear probe's best: acc {lp_best['val_acc']:.4f} nll {lp_best['val_nll']:.4f})", flush=True)
+            if abs(init_val_acc - lp_best["val_acc"]) > 0.002:
+                raise SystemExit("loaded weights do not reproduce the linear probe: stop and check")
 
     # --- optimisation ---
     opt = torch.optim.AdamW(param_groups(model, args.wd), lr=args.lr)
@@ -157,7 +177,8 @@ def main():
               "pretrained_tag": getattr(model, "pretrained_cfg", {}).get("tag"),
               "n_train": len(train_rows), "n_val": len(val_rows),
               "n_trainable_params": sum(p.numel() for p in model.parameters() if p.requires_grad),
-              "n_train_with_mask": n_with_mask}
+              "n_train_with_mask": n_with_mask,
+              "init_val_acc": init_val_acc}
     (out_dir / "config.json").write_text(json.dumps(config, indent=2))
 
     history, best = [], None
