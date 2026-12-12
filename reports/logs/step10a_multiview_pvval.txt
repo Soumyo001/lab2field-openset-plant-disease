@@ -1,0 +1,34 @@
+  4/5410 images
+  404/5410 images
+  804/5410 images
+  1204/5410 images
+  1604/5410 images
+  2004/5410 images
+  2404/5410 images
+  2804/5410 images
+  3204/5410 images
+  3604/5410 images
+  4004/5410 images
+  4404/5410 images
+  4804/5410 images
+  5204/5410 images
+
+sanity: standard view vs saved logits: argmax agreement 1.0000, max |diff| 0.000
+
+vit_base_patch14_dinov2_frozen_s0 on pv_val: known 5410, near 0, far 0
+aggregation        acc    crop | AUROC MaxLogit near   far
+standard        0.9895  0.9996 |
+center_s1.0     0.9889  0.9989 |
+mean_s1.0       0.9889  0.9989 |
+mean_s0.7       0.9935  0.9996 |
+mean_s0.5       0.9911  0.9996 |
+mean_all        0.9933  0.9996 |
+maxconf         0.9906  0.9993 |
+oracle_any      0.9998            (labels used: upper bound only)
+  oracle within scale 1.0: 0.9889
+  oracle within scale 0.7: 0.9991
+  oracle within scale 0.5: 0.9993
+
+share of knowns whose most confident view is at scale 1.0 / 0.7 / 0.5: 0.043 / 0.573 / 0.384
+
+Saved -> ./results/step10

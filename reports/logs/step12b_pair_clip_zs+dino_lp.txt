@@ -1,0 +1,98 @@
+field_dev: known 2701, near 774, far 2263  (role values: ['field_known', 'field_unknown_far', 'field_unknown_near'])
+
+A = results/step12/heads/clip_l14__zeroshot
+B = results/step12/ens/clip_zs+dino_lp
+
+field_dev metric             A       B   B − A  [95% CI, paired group bootstrap]
+field_acc               0.4917  0.5516   +0.0600 [+0.0396, +0.0800]  *
+crop_acc                0.7716  0.8323   +0.0607 [+0.0445, +0.0762]  *
+auroc_near_MaxLogit     0.5912  0.6002   +0.0090 [-0.0241, +0.0426]
+auroc_far_MaxLogit      0.7454  0.7153   -0.0301 [-0.0514, -0.0107]  *
+auroc_near_Energy       0.5853  0.5068   -0.0785 [-0.1131, -0.0451]  *
+auroc_far_Energy        0.7386  0.5075   -0.2311 [-0.2538, -0.2097]  *
+(* = CI excludes 0)
+
+pv_val per-class accuracy, classes that changed by >= 1 pt (sorted):
+  citrus__huanglongbing                    n= 544  0.958 -> 1.000  (+0.042)
+  grape__isariopsis_leaf_spot              n= 108  0.944 -> 1.000  (+0.056)
+  strawberry__leaf_scorch                  n= 111  0.928 -> 1.000  (+0.072)
+  cherry__powdery_mildew                   n= 109  0.844 -> 1.000  (+0.156)
+  tomato__septoria_leaf_spot               n= 177  0.650 -> 0.972  (+0.322)
+  corn__healthy                            n= 116  0.517 -> 1.000  (+0.483)
+  tomato__yellow_leaf_curl_virus           n= 532  0.449 -> 0.998  (+0.549)
+  squash__powdery_mildew                   n= 184  0.359 -> 1.000  (+0.641)
+  potato__healthy                          n=  16  0.312 -> 1.000  (+0.688)
+  corn__gray_leaf_spot                     n=  52  0.269 -> 0.962  (+0.692)
+  cherry__healthy                          n=  83  0.289 -> 1.000  (+0.711)
+  grape__healthy                           n=  43  0.279 -> 1.000  (+0.721)
+  apple__scab                              n=  63  0.222 -> 0.952  (+0.730)
+  peach__bacterial_spot                    n= 229  0.262 -> 1.000  (+0.738)
+  corn__common_rust                        n= 120  0.242 -> 1.000  (+0.758)
+  tomato__leaf_mold                        n=  96  0.115 -> 0.990  (+0.875)
+  apple__healthy                           n= 163  0.104 -> 1.000  (+0.896)
+  corn__northern_leaf_blight               n=  99  0.040 -> 0.949  (+0.909)
+  tomato__late_blight                      n= 190  0.000 -> 0.937  (+0.937)
+  tomato__early_blight                     n= 100  0.000 -> 0.940  (+0.940)
+  soybean__healthy                         n= 505  0.057 -> 1.000  (+0.943)
+  potato__late_blight                      n= 100  0.010 -> 0.960  (+0.950)
+  tomato__target_spot                      n= 140  0.000 -> 0.950  (+0.950)
+  tomato__spider_mites                     n= 168  0.000 -> 0.964  (+0.964)
+  grape__black_rot                         n= 116  0.000 -> 0.966  (+0.966)
+  tomato__mosaic_virus                     n=  37  0.000 -> 0.973  (+0.973)
+  tomato__bacterial_spot                   n= 212  0.000 -> 0.986  (+0.986)
+  bell_pepper__bacterial_spot              n=  98  0.000 -> 0.990  (+0.990)
+  potato__early_blight                     n= 100  0.000 -> 0.990  (+0.990)
+  grape__esca                              n= 136  0.000 -> 0.993  (+0.993)
+  bell_pepper__healthy                     n= 149  0.000 -> 0.993  (+0.993)
+  apple__black_rot                         n=  61  0.000 -> 1.000  (+1.000)
+  apple__cedar_apple_rust                  n=  28  0.000 -> 1.000  (+1.000)
+  blueberry__healthy                       n= 150  0.000 -> 1.000  (+1.000)
+  peach__healthy                           n=  36  0.000 -> 1.000  (+1.000)
+  strawberry__healthy                      n=  44  0.000 -> 1.000  (+1.000)
+  tomato__healthy                          n= 158  0.000 -> 1.000  (+1.000)
+  watch: tomato__late_blight               n= 190  0.000 -> 0.937  (+0.937)
+  watch: tomato__early_blight              n= 100  0.000 -> 0.940  (+0.940)
+  watch: strawberry__leaf_scorch           n= 111  0.928 -> 1.000  (+0.072)
+
+field_dev per-class accuracy (classes with >= 30 images), sorted by change:
+  corn__common_rust                        n=  97  0.577 -> 0.175  (-0.402)
+  tomato__healthy                          n=  81  0.593 -> 0.346  (-0.247)
+  cherry__powdery_mildew                   n=  31  0.419 -> 0.258  (-0.161)
+  strawberry__healthy                      n=  86  0.837 -> 0.686  (-0.151)
+  cherry__healthy                          n= 100  0.830 -> 0.700  (-0.130)
+  apple__black_rot                         n=  47  0.511 -> 0.383  (-0.128)
+  potato__healthy                          n=  73  0.616 -> 0.521  (-0.096)
+  grape__healthy                           n=  78  0.846 -> 0.782  (-0.064)
+  tomato__mosaic_virus                     n=  65  0.169 -> 0.108  (-0.062)
+  tomato__bacterial_spot                   n=  95  0.074 -> 0.021  (-0.053)
+  peach__healthy                           n=  78  0.397 -> 0.359  (-0.038)
+  squash__powdery_mildew                   n= 106  0.830 -> 0.811  (-0.019)
+  apple__healthy                           n= 152  0.467 -> 0.467  (+0.000)
+  potato__early_blight                     n=  71  0.268 -> 0.282  (+0.014)
+  corn__healthy                            n=  47  0.809 -> 0.830  (+0.021)
+  raspberry__healthy                       n=  86  0.930 -> 0.953  (+0.023)
+  grape__black_rot                         n=  80  0.550 -> 0.575  (+0.025)
+  citrus__huanglongbing                    n=  69  0.913 -> 0.942  (+0.029)
+  soybean__healthy                         n=  88  0.659 -> 0.693  (+0.034)
+  apple__cedar_apple_rust                  n= 112  0.420 -> 0.473  (+0.054)
+  corn__gray_leaf_spot                     n=  69  0.681 -> 0.739  (+0.058)
+  tomato__early_blight                     n=  96  0.177 -> 0.271  (+0.094)
+  blueberry__healthy                       n= 114  0.711 -> 0.816  (+0.105)
+  tomato__yellow_leaf_curl_virus           n=  63  0.365 -> 0.476  (+0.111)
+  tomato__septoria_leaf_spot               n=  77  0.519 -> 0.649  (+0.130)
+  bell_pepper__bacterial_spot              n=  53  0.283 -> 0.415  (+0.132)
+  tomato__leaf_mold                        n=  86  0.000 -> 0.198  (+0.198)
+  bell_pepper__healthy                     n=  88  0.591 -> 0.795  (+0.205)
+  apple__scab                              n= 107  0.178 -> 0.523  (+0.346)
+  tomato__late_blight                      n=  99  0.273 -> 0.737  (+0.465)
+  corn__northern_leaf_blight               n= 105  0.190 -> 0.695  (+0.505)
+  potato__late_blight                      n=  84  0.095 -> 0.619  (+0.524)
+
+most-predicted classes on field knowns (share of predictions, A -> B):
+  tomato__late_blight                      0.025 -> 0.115
+  tomato__septoria_leaf_spot               0.092 -> 0.064
+  corn__northern_leaf_blight               0.009 -> 0.054
+  potato__late_blight                      0.009 -> 0.043
+  corn__gray_leaf_spot                     0.054 -> 0.043
+
+Saved -> ./results/step12/pair_clip_l14__zeroshot__vs__clip_zs+dino_lp.json

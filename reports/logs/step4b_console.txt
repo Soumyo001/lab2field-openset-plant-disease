@@ -1,0 +1,27 @@
+images to hash: 75319
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 2. 
+  warnings.warn(str(msg))
+hashed in 173s
+pair search over 75,319 images (2,836,438,221 pairs) in 25s -> 1,715,595 candidate pairs <= 12 bits
+{
+ "pairs_per_distance": {
+  "0": 966,
+  "2": 369,
+  "4": 2594,
+  "6": 17184,
+  "8": 86400,
+  "10": 350893,
+  "12": 1257189
+ },
+ "pairs_found_only_via_flip": 835698,
+ "label_agreement_per_bin": {
+  "11-12": 0.266,
+  "9-10": 0.377,
+  "7-8": 0.504,
+  "5-6": 0.628,
+  "3-4": 0.758,
+  "1-2": 0.762,
+  "0-0": 0.429
+ }
+}
+Saved -> ./results/step4

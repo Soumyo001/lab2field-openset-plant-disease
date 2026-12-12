@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  1 | train loss 3.6236 acc 0.0430 | val acc 0.0508 nll 3.6183 | 65 img/s 0.1 min  *best
+pv_val   : n=   256  known-label accuracy 0.0508  nll 3.6183  feat dim 2048
+pv_test  : n=   256  known-label accuracy 0.0625  nll 3.6160  feat dim 2048
+field_dev: n=   256  known-label accuracy 0.0630  nll 3.6271  feat dim 2048
+best epoch 1 (val nll 3.6183, val acc 0.0508)
+Saved -> ./results/step6/runs/resnet50_s0_smoke

@@ -1,0 +1,31 @@
+{
+  "segmented_files": 54306,
+  "segmented_extensions": {
+    ".jpg": 54306
+  },
+  "duplicate_keys_in_segmented": 0,
+  "pv_rows": 54096,
+  "matched_per_split": {
+    "pv_train": "42317/43274",
+    "pv_val": "5290/5410",
+    "pv_test": "5293/5412"
+  },
+  "unmatched_examples": [
+    "data/raw/PlantVillage-Dataset/raw/color/Strawberry___Leaf_scorch/0112c6b2-72cd-402b-89cd-ca052983403e___RS_L.Scorch 1161.JPG",
+    "data/raw/PlantVillage-Dataset/raw/color/Corn_(maize)___Common_rust_/RS_Rust 1697.JPG",
+    "data/raw/PlantVillage-Dataset/raw/color/Corn_(maize)___Common_rust_/RS_Rust 1603.JPG",
+    "data/raw/PlantVillage-Dataset/raw/color/Corn_(maize)___Common_rust_/RS_Rust 2628.JPG",
+    "data/raw/PlantVillage-Dataset/raw/color/Corn_(maize)___Common_rust_/RS_Rust 2605.JPG"
+  ],
+  "sample_sizes": {
+    "256x256": 500
+  },
+  "background_share_sample": {
+    "n": 500,
+    "mean": 0.525,
+    "p05": 0.303,
+    "median": 0.527,
+    "p95": 0.739,
+    "share_below_0.05": 0.022
+  }
+}

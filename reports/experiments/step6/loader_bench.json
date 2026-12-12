@@ -1,0 +1,43 @@
+{
+  "workers": 6,
+  "batch": 64,
+  "n_per_config": 3000,
+  "results": [
+    {
+      "subset": "plantvillage",
+      "transform": "train",
+      "source": "original",
+      "img_per_s": 1660.4
+    },
+    {
+      "subset": "plantvillage",
+      "transform": "train",
+      "source": "cache",
+      "img_per_s": 2309.3
+    },
+    {
+      "subset": "plantvillage",
+      "transform": "eval",
+      "source": "original",
+      "img_per_s": 2799.0
+    },
+    {
+      "subset": "plantvillage",
+      "transform": "eval",
+      "source": "cache",
+      "img_per_s": 2824.4
+    },
+    {
+      "subset": "field",
+      "transform": "eval",
+      "source": "original",
+      "img_per_s": 720.9
+    },
+    {
+      "subset": "field",
+      "transform": "eval",
+      "source": "cache",
+      "img_per_s": 1598.5
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+  4/5738 images
+  404/5738 images
+  804/5738 images
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 2. 
+  warnings.warn(str(msg))
+  1204/5738 images
+  1604/5738 images
+  2004/5738 images
+  2404/5738 images
+  2804/5738 images
+  3204/5738 images
+  3604/5738 images
+  4004/5738 images
+  4404/5738 images
+  4804/5738 images
+  5204/5738 images
+  5604/5738 images
+
+sanity: standard view vs saved logits: argmax agreement 1.0000, max |diff| 0.000
+
+vit_base_patch14_dinov2_frozen_s0 on field_dev: known 2701, near 774, far 2263
+aggregation        acc    crop | AUROC MaxLogit near   far
+standard        0.3850  0.7134 |            0.649            0.761
+center_s1.0     0.3721  0.7053 |            0.643            0.767
+mean_s1.0       0.3817  0.7123 |            0.644            0.768
+mean_s0.7       0.3943  0.7183 |            0.655            0.758
+mean_s0.5       0.3913  0.7060 |            0.644            0.736
+mean_all        0.3936  0.7175 |            0.654            0.759
+maxconf         0.3976  0.7127 |            0.644            0.780
+oracle_any      0.6375            (labels used: upper bound only)
+  oracle within scale 1.0: 0.4339
+  oracle within scale 0.7: 0.5468
+  oracle within scale 0.5: 0.6020
+
+share of knowns whose most confident view is at scale 1.0 / 0.7 / 0.5: 0.093 / 0.312 / 0.595
+
+Saved -> ./results/step10

@@ -1,0 +1,483 @@
+{
+  "seed": 0,
+  "dev_frac": 0.3,
+  "split_x_role": {
+    "field_dev": {
+      "field_known": 2701,
+      "field_unknown_far": 2263,
+      "field_unknown_near": 774
+    },
+    "field_test": {
+      "field_known": 6328,
+      "field_unknown_far": 5248,
+      "field_unknown_near": 1886
+    },
+    "pv_test": {
+      "source_known": 5410
+    },
+    "pv_train": {
+      "source_known": 43276
+    },
+    "pv_val": {
+      "source_known": 5410
+    }
+  },
+  "split_x_dataset": {
+    "field_dev": {
+      "plantdoc": 706,
+      "plantwild": 5032
+    },
+    "field_test": {
+      "plantdoc": 1633,
+      "plantwild": 11829
+    },
+    "pv_test": {
+      "plantvillage": 5410
+    },
+    "pv_train": {
+      "plantvillage": 43276
+    },
+    "pv_val": {
+      "plantvillage": 5410
+    }
+  },
+  "dropped": {
+    "group_with_plantvillage | field_known": 89,
+    "unknown_labels_on_both_sides | field_known": 9,
+    "unknown_labels_on_both_sides | field_unknown_far": 105,
+    "group_with_plantvillage | field_unknown_far": 17,
+    "unknown_labels_on_both_sides | field_unknown_near": 45,
+    "group_with_plantvillage | field_unknown_near": 3
+  },
+  "groups_forced_by_unknown_label": 9202,
+  "unknown_balance": {
+    "field_unknown_near | field_dev": {
+      "labels": 4,
+      "images": 774,
+      "healthy_image_share": 0.0
+    },
+    "field_unknown_near | field_test": {
+      "labels": 7,
+      "images": 1886,
+      "healthy_image_share": 0.213
+    },
+    "field_unknown_far | field_dev": {
+      "labels": 14,
+      "images": 2263,
+      "healthy_image_share": 0.606
+    },
+    "field_unknown_far | field_test": {
+      "labels": 30,
+      "images": 5248,
+      "healthy_image_share": 0.582
+    }
+  },
+  "unknown_labels": {
+    "field_dev": {
+      "bean__halo_blight": {
+        "role": "field_unknown_far",
+        "n": 99
+      },
+      "bean__mosaic_virus": {
+        "role": "field_unknown_far",
+        "n": 106
+      },
+      "bean__rust": {
+        "role": "field_unknown_far",
+        "n": 151
+      },
+      "blueberry__rust": {
+        "role": "field_unknown_near",
+        "n": 100
+      },
+      "broccoli__downy_mildew": {
+        "role": "field_unknown_far",
+        "n": 51
+      },
+      "broccoli__healthy": {
+        "role": "field_unknown_far",
+        "n": 266
+      },
+      "cauliflower__healthy": {
+        "role": "field_unknown_far",
+        "n": 190
+      },
+      "celery__anthracnose": {
+        "role": "field_unknown_far",
+        "n": 42
+      },
+      "coffee__healthy": {
+        "role": "field_unknown_far",
+        "n": 132
+      },
+      "corn__smut": {
+        "role": "field_unknown_near",
+        "n": 290
+      },
+      "garlic__healthy": {
+        "role": "field_unknown_far",
+        "n": 218
+      },
+      "peach__leaf_curl": {
+        "role": "field_unknown_near",
+        "n": 225
+      },
+      "plum__healthy": {
+        "role": "field_unknown_far",
+        "n": 318
+      },
+      "rice__blast": {
+        "role": "field_unknown_far",
+        "n": 139
+      },
+      "rice__healthy": {
+        "role": "field_unknown_far",
+        "n": 248
+      },
+      "rice__sheath_blight": {
+        "role": "field_unknown_far",
+        "n": 219
+      },
+      "squash__yellow_mosaic_virus": {
+        "role": "field_unknown_near",
+        "n": 159
+      },
+      "tobacco__mosaic_virus": {
+        "role": "field_unknown_far",
+        "n": 84
+      }
+    },
+    "field_test": {
+      "apple__mosaic_virus": {
+        "role": "field_unknown_near",
+        "n": 170
+      },
+      "banana__healthy": {
+        "role": "field_unknown_far",
+        "n": 236
+      },
+      "banana__panama_disease": {
+        "role": "field_unknown_far",
+        "n": 206
+      },
+      "basil__downy_mildew": {
+        "role": "field_unknown_far",
+        "n": 82
+      },
+      "basil__healthy": {
+        "role": "field_unknown_far",
+        "n": 570
+      },
+      "bean__healthy": {
+        "role": "field_unknown_far",
+        "n": 236
+      },
+      "cabbage__alternaria_leaf_spot": {
+        "role": "field_unknown_far",
+        "n": 92
+      },
+      "cabbage__healthy": {
+        "role": "field_unknown_far",
+        "n": 443
+      },
+      "carrot__cavity_spot": {
+        "role": "field_unknown_far",
+        "n": 74
+      },
+      "cauliflower__alternaria_leaf_spot": {
+        "role": "field_unknown_far",
+        "n": 62
+      },
+      "celery__early_blight": {
+        "role": "field_unknown_far",
+        "n": 45
+      },
+      "celery__healthy": {
+        "role": "field_unknown_far",
+        "n": 207
+      },
+      "cherry__leaf_spot": {
+        "role": "field_unknown_near",
+        "n": 210
+      },
+      "citrus__canker": {
+        "role": "field_unknown_near",
+        "n": 502
+      },
+      "coffee__leaf_rust": {
+        "role": "field_unknown_far",
+        "n": 173
+      },
+      "cucumber__angular_leaf_spot": {
+        "role": "field_unknown_far",
+        "n": 238
+      },
+      "cucumber__bacterial_wilt": {
+        "role": "field_unknown_far",
+        "n": 135
+      },
+      "cucumber__healthy": {
+        "role": "field_unknown_far",
+        "n": 341
+      },
+      "cucumber__powdery_mildew": {
+        "role": "field_unknown_far",
+        "n": 202
+      },
+      "eggplant__cercospora_leaf_spot": {
+        "role": "field_unknown_far",
+        "n": 73
+      },
+      "eggplant__healthy": {
+        "role": "field_unknown_far",
+        "n": 236
+      },
+      "garlic__leaf_blight": {
+        "role": "field_unknown_far",
+        "n": 126
+      },
+      "garlic__rust": {
+        "role": "field_unknown_far",
+        "n": 146
+      },
+      "ginger__healthy": {
+        "role": "field_unknown_far",
+        "n": 173
+      },
+      "ginger__leaf_spot": {
+        "role": "field_unknown_far",
+        "n": 73
+      },
+      "ginger__sheath_blight": {
+        "role": "field_unknown_far",
+        "n": 61
+      },
+      "grape__downy_mildew": {
+        "role": "field_unknown_near",
+        "n": 371
+      },
+      "grape__leafroll_disease": {
+        "role": "field_unknown_near",
+        "n": 135
+      },
+      "lettuce__downy_mildew": {
+        "role": "field_unknown_far",
+        "n": 103
+      },
+      "lettuce__healthy": {
+        "role": "field_unknown_far",
+        "n": 238
+      },
+      "lettuce__mosaic_virus": {
+        "role": "field_unknown_far",
+        "n": 90
+      },
+      "maple__healthy": {
+        "role": "field_unknown_far",
+        "n": 308
+      },
+      "maple__tar_spot": {
+        "role": "field_unknown_far",
+        "n": 138
+      },
+      "plum__pocket_disease": {
+        "role": "field_unknown_far",
+        "n": 73
+      },
+      "squash__healthy": {
+        "role": "field_unknown_near",
+        "n": 401
+      },
+      "strawberry__anthracnose": {
+        "role": "field_unknown_near",
+        "n": 97
+      },
+      "tobacco__healthy": {
+        "role": "field_unknown_far",
+        "n": 68
+      }
+    }
+  },
+  "field_known_per_label": {
+    "apple__black_rot": {
+      "dev": 47,
+      "test": 107,
+      "dev_frac": 0.305
+    },
+    "apple__cedar_apple_rust": {
+      "dev": 112,
+      "test": 258,
+      "dev_frac": 0.303
+    },
+    "apple__healthy": {
+      "dev": 152,
+      "test": 352,
+      "dev_frac": 0.302
+    },
+    "apple__scab": {
+      "dev": 107,
+      "test": 259,
+      "dev_frac": 0.292
+    },
+    "bell_pepper__bacterial_spot": {
+      "dev": 53,
+      "test": 118,
+      "dev_frac": 0.31
+    },
+    "bell_pepper__healthy": {
+      "dev": 88,
+      "test": 201,
+      "dev_frac": 0.304
+    },
+    "blueberry__healthy": {
+      "dev": 114,
+      "test": 268,
+      "dev_frac": 0.298
+    },
+    "cherry__healthy": {
+      "dev": 100,
+      "test": 226,
+      "dev_frac": 0.307
+    },
+    "cherry__powdery_mildew": {
+      "dev": 31,
+      "test": 69,
+      "dev_frac": 0.31
+    },
+    "citrus__huanglongbing": {
+      "dev": 69,
+      "test": 166,
+      "dev_frac": 0.294
+    },
+    "corn__common_rust": {
+      "dev": 97,
+      "test": 225,
+      "dev_frac": 0.301
+    },
+    "corn__gray_leaf_spot": {
+      "dev": 69,
+      "test": 164,
+      "dev_frac": 0.296
+    },
+    "corn__healthy": {
+      "dev": 47,
+      "test": 106,
+      "dev_frac": 0.307
+    },
+    "corn__northern_leaf_blight": {
+      "dev": 105,
+      "test": 240,
+      "dev_frac": 0.304
+    },
+    "grape__black_rot": {
+      "dev": 80,
+      "test": 189,
+      "dev_frac": 0.297
+    },
+    "grape__healthy": {
+      "dev": 78,
+      "test": 183,
+      "dev_frac": 0.299
+    },
+    "peach__healthy": {
+      "dev": 78,
+      "test": 182,
+      "dev_frac": 0.3
+    },
+    "potato__early_blight": {
+      "dev": 71,
+      "test": 158,
+      "dev_frac": 0.31
+    },
+    "potato__healthy": {
+      "dev": 73,
+      "test": 173,
+      "dev_frac": 0.297
+    },
+    "potato__late_blight": {
+      "dev": 84,
+      "test": 194,
+      "dev_frac": 0.302
+    },
+    "raspberry__healthy": {
+      "dev": 86,
+      "test": 203,
+      "dev_frac": 0.298
+    },
+    "soybean__healthy": {
+      "dev": 88,
+      "test": 200,
+      "dev_frac": 0.306
+    },
+    "squash__powdery_mildew": {
+      "dev": 106,
+      "test": 253,
+      "dev_frac": 0.295
+    },
+    "strawberry__healthy": {
+      "dev": 86,
+      "test": 197,
+      "dev_frac": 0.304
+    },
+    "strawberry__leaf_scorch": {
+      "dev": 18,
+      "test": 48,
+      "dev_frac": 0.273
+    },
+    "tomato__bacterial_spot": {
+      "dev": 95,
+      "test": 229,
+      "dev_frac": 0.293
+    },
+    "tomato__early_blight": {
+      "dev": 96,
+      "test": 228,
+      "dev_frac": 0.296
+    },
+    "tomato__healthy": {
+      "dev": 81,
+      "test": 189,
+      "dev_frac": 0.3
+    },
+    "tomato__late_blight": {
+      "dev": 99,
+      "test": 240,
+      "dev_frac": 0.292
+    },
+    "tomato__leaf_mold": {
+      "dev": 86,
+      "test": 207,
+      "dev_frac": 0.294
+    },
+    "tomato__mosaic_virus": {
+      "dev": 65,
+      "test": 154,
+      "dev_frac": 0.297
+    },
+    "tomato__septoria_leaf_spot": {
+      "dev": 77,
+      "test": 190,
+      "dev_frac": 0.288
+    },
+    "tomato__spider_mites": {
+      "dev": 0,
+      "test": 2,
+      "dev_frac": 0.0
+    },
+    "tomato__yellow_leaf_curl_virus": {
+      "dev": 63,
+      "test": 150,
+      "dev_frac": 0.296
+    }
+  },
+  "pv_labels_per_split": {
+    "pv_train": 38,
+    "pv_val": 38,
+    "pv_test": 38
+  },
+  "pv_min_images_per_label": {
+    "pv_train": 122,
+    "pv_val": 15,
+    "pv_test": 15
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "pred": "vit_base_patch14_dinov2_frozen_s0",
+  "field_acc": 0.38504257682339876,
+  "scores": [
+    "dino=vit_base_patch14_dinov2_frozen_s0:maxlogit"
+  ],
+  "values": {
+    "dino": {
+      "oscr_all": 0.32261639946765414,
+      "oscr_near": 0.29973657952313576,
+      "oscr_far": 0.3304418438499154,
+      "auroc_near": 0.649010510988848,
+      "auroc_far": 0.7611067111033818
+    }
+  },
+  "diff_vs_first": {}
+}

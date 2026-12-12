@@ -1,0 +1,2 @@
+pv_train : n= 43274  known-label accuracy 0.9924  nll 0.0296
+Saved -> ./results/step6/runs/vit_base_patch16_224_frozen_s0

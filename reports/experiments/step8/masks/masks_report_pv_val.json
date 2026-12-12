@@ -1,0 +1,164 @@
+{
+  "split": "pv_val",
+  "n": 600,
+  "geometry_ok (shift<=1px, leaf 5-95%)": 583,
+  "edge_score_quantiles_5_10_25_50_75": [
+    0.411,
+    0.483,
+    0.634,
+    0.771,
+    0.886
+  ],
+  "kept_if_edge_score_at_least": {
+    "0.5": 520,
+    "0.6": 462,
+    "0.7": 373,
+    "0.8": 261
+  },
+  "per_class_median_edge_score": {
+    "tomato__healthy": [
+      16,
+      0.53
+    ],
+    "tomato__yellow_leaf_curl_virus": [
+      67,
+      0.58
+    ],
+    "tomato__mosaic_virus": [
+      3,
+      0.59
+    ],
+    "blueberry__healthy": [
+      13,
+      0.61
+    ],
+    "potato__healthy": [
+      4,
+      0.63
+    ],
+    "grape__black_rot": [
+      10,
+      0.64
+    ],
+    "citrus__huanglongbing": [
+      51,
+      0.65
+    ],
+    "strawberry__healthy": [
+      7,
+      0.68
+    ],
+    "tomato__leaf_mold": [
+      11,
+      0.68
+    ],
+    "peach__bacterial_spot": [
+      27,
+      0.73
+    ],
+    "tomato__bacterial_spot": [
+      28,
+      0.73
+    ],
+    "grape__isariopsis_leaf_spot": [
+      14,
+      0.74
+    ],
+    "squash__powdery_mildew": [
+      22,
+      0.75
+    ],
+    "tomato__spider_mites": [
+      20,
+      0.76
+    ],
+    "cherry__powdery_mildew": [
+      9,
+      0.78
+    ],
+    "apple__cedar_apple_rust": [
+      2,
+      0.79
+    ],
+    "bell_pepper__healthy": [
+      16,
+      0.79
+    ],
+    "tomato__septoria_leaf_spot": [
+      18,
+      0.79
+    ],
+    "tomato__target_spot": [
+      10,
+      0.8
+    ],
+    "apple__healthy": [
+      20,
+      0.8
+    ],
+    "bell_pepper__bacterial_spot": [
+      8,
+      0.81
+    ],
+    "apple__black_rot": [
+      7,
+      0.82
+    ],
+    "tomato__early_blight": [
+      9,
+      0.83
+    ],
+    "tomato__late_blight": [
+      24,
+      0.83
+    ],
+    "strawberry__leaf_scorch": [
+      18,
+      0.84
+    ],
+    "peach__healthy": [
+      4,
+      0.84
+    ],
+    "potato__early_blight": [
+      12,
+      0.85
+    ],
+    "grape__esca": [
+      15,
+      0.85
+    ],
+    "apple__scab": [
+      5,
+      0.86
+    ],
+    "potato__late_blight": [
+      13,
+      0.88
+    ],
+    "cherry__healthy": [
+      13,
+      0.88
+    ],
+    "corn__northern_leaf_blight": [
+      14,
+      0.91
+    ],
+    "soybean__healthy": [
+      57,
+      0.93
+    ],
+    "grape__healthy": [
+      4,
+      0.93
+    ],
+    "raspberry__healthy": [
+      5,
+      0.95
+    ],
+    "corn__gray_leaf_spot": [
+      7,
+      0.98
+    ]
+  }
+}

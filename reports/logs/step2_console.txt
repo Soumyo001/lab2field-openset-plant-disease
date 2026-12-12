@@ -1,0 +1,78 @@
+
+===== plantvillage: ./data/raw/PlantVillage-Dataset/raw/color
+color/  (38 dirs, 0 images)
+    Apple___Apple_scab/  (0 dirs, 630 images)
+    Apple___Black_rot/  (0 dirs, 621 images)
+    Apple___Cedar_apple_rust/  (0 dirs, 275 images)
+    Apple___healthy/  (0 dirs, 1645 images)
+    Blueberry___healthy/  (0 dirs, 1502 images)
+    Cherry_(including_sour)___Powdery_mildew/  (0 dirs, 1052 images)
+    Cherry_(including_sour)___healthy/  (0 dirs, 854 images)
+    Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot/  (0 dirs, 513 images)
+    ... 30 more dirs
+[plantvillage] image files found: 54305
+
+===== plantdoc: ./data/raw/PlantDoc-Dataset
+PlantDoc-Dataset/  (3 dirs, 1 images)
+    .git/  (5 dirs, 0 images)
+        hooks/  (0 dirs, 0 images)
+        info/  (0 dirs, 0 images)
+        logs/  (1 dirs, 0 images)
+            refs/  (2 dirs, 0 images)
+        objects/  (2 dirs, 0 images)
+            info/  (0 dirs, 0 images)
+            pack/  (0 dirs, 0 images)
+        refs/  (3 dirs, 0 images)
+            heads/  (0 dirs, 0 images)
+            remotes/  (1 dirs, 0 images)
+            tags/  (0 dirs, 0 images)
+    test/  (27 dirs, 0 images)
+        Apple Scab Leaf/  (0 dirs, 10 images)
+        Apple leaf/  (0 dirs, 9 images)
+        Apple rust leaf/  (0 dirs, 10 images)
+        Bell_pepper leaf/  (0 dirs, 8 images)
+        Bell_pepper leaf spot/  (0 dirs, 9 images)
+        Blueberry leaf/  (0 dirs, 11 images)
+        Cherry leaf/  (0 dirs, 10 images)
+        Corn Gray leaf spot/  (0 dirs, 4 images)
+        ... 19 more dirs
+    train/  (28 dirs, 0 images)
+        Apple Scab Leaf/  (0 dirs, 83 images)
+        Apple leaf/  (0 dirs, 82 images)
+        Apple rust leaf/  (0 dirs, 79 images)
+        Bell_pepper leaf/  (0 dirs, 53 images)
+        Bell_pepper leaf spot/  (0 dirs, 62 images)
+        Blueberry leaf/  (0 dirs, 106 images)
+        Cherry leaf/  (0 dirs, 47 images)
+        Corn Gray leaf spot/  (0 dirs, 64 images)
+        ... 20 more dirs
+[plantdoc] image files found: 2579
+
+===== plantwild: ./data/raw/PlantWild
+PlantWild/  (2 dirs, 0 images)
+    .cache/  (1 dirs, 0 images)
+        huggingface/  (1 dirs, 0 images)
+            download/  (0 dirs, 0 images)
+    plantwild/  (1 dirs, 0 images)
+        images/  (89 dirs, 0 images)
+            apple black rot/  (0 dirs, 173 images)
+            apple leaf/  (0 dirs, 444 images)
+            apple mosaic virus/  (0 dirs, 181 images)
+            apple rust/  (0 dirs, 308 images)
+            apple scab/  (0 dirs, 292 images)
+            banana leaf/  (0 dirs, 243 images)
+            banana panama disease/  (0 dirs, 216 images)
+            basil downy mildew/  (0 dirs, 86 images)
+            ... 81 more dirs
+[plantwild] image files found: 18542
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 2. 
+  warnings.warn(str(msg))
+
+Decoded 75426 files in 179.9s -> 419 img/s with 6 workers (raw files, full-size decode)
+
+===== SUMMARY (per dataset)
+  plantvillage: files=54305 ok=54305 corrupt=0 classes=38 splits={'none': 54305} exact_dups=21 median WxH=256x256 modes={'RGB': 54304, 'RGBA': 1}
+      plantdoc: files=2579 ok=2579 corrupt=0 classes=29 splits={'none': 1, 'train': 2342, 'test': 236} exact_dups=12 median WxH=800x667 modes={'RGBA': 6, 'RGB': 2567, 'CMYK': 5, 'L': 1}
+     plantwild: files=18542 ok=18542 corrupt=0 classes=89 splits={'none': 18542} exact_dups=367 median WxH=645.0x514.0 modes={'RGB': 18520, 'RGBA': 19, 'L': 1, 'CMYK': 1, 'P': 1}
+
+Saved -> ./results/step2

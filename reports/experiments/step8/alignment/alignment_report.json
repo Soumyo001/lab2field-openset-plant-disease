@@ -1,0 +1,253 @@
+{
+  "n_sample": 600,
+  "shift_within_1px_share": 0.997,
+  "most_common_shifts": [
+    [
+      [
+        0,
+        0
+      ],
+      582
+    ],
+    [
+      [
+        1,
+        0
+      ],
+      8
+    ],
+    [
+      [
+        0,
+        1
+      ],
+      6
+    ],
+    [
+      [
+        0,
+        -1
+      ],
+      2
+    ],
+    [
+      [
+        0,
+        -2
+      ],
+      1
+    ],
+    [
+      [
+        18,
+        20
+      ],
+      1
+    ]
+  ],
+  "r_grey_quantiles_5_25_50_75_95": [
+    0.622,
+    0.807,
+    0.879,
+    0.933,
+    0.978
+  ],
+  "r_channel_min_quantiles_5_25_50_75_95": [
+    0.581,
+    0.766,
+    0.837,
+    0.898,
+    0.951
+  ],
+  "among_aligned_r_grey_below_0.9": 352,
+  "among_aligned_r_channel_min_below_0.9": 454,
+  "keep_rate_v1": 0.387,
+  "keep_rate_new": 0.222,
+  "keep_rate_per_class_v1_vs_new": {
+    "apple__black_rot": [
+      7,
+      0.0,
+      0.0
+    ],
+    "apple__cedar_apple_rust": [
+      2,
+      1.0,
+      1.0
+    ],
+    "apple__healthy": [
+      20,
+      0.25,
+      0.15
+    ],
+    "apple__scab": [
+      7,
+      0.57,
+      0.29
+    ],
+    "bell_pepper__bacterial_spot": [
+      8,
+      0.62,
+      0.25
+    ],
+    "bell_pepper__healthy": [
+      17,
+      0.53,
+      0.41
+    ],
+    "blueberry__healthy": [
+      14,
+      0.29,
+      0.21
+    ],
+    "cherry__healthy": [
+      14,
+      0.07,
+      0.0
+    ],
+    "cherry__powdery_mildew": [
+      9,
+      1.0,
+      1.0
+    ],
+    "citrus__huanglongbing": [
+      51,
+      0.82,
+      0.39
+    ],
+    "corn__gray_leaf_spot": [
+      7,
+      0.43,
+      0.29
+    ],
+    "corn__healthy": [
+      12,
+      0.0,
+      0.0
+    ],
+    "corn__northern_leaf_blight": [
+      13,
+      0.92,
+      0.69
+    ],
+    "grape__black_rot": [
+      10,
+      0.8,
+      0.5
+    ],
+    "grape__esca": [
+      15,
+      0.27,
+      0.13
+    ],
+    "grape__healthy": [
+      4,
+      0.0,
+      0.0
+    ],
+    "grape__isariopsis_leaf_spot": [
+      13,
+      0.0,
+      0.0
+    ],
+    "peach__bacterial_spot": [
+      28,
+      0.68,
+      0.36
+    ],
+    "peach__healthy": [
+      4,
+      0.5,
+      0.25
+    ],
+    "potato__early_blight": [
+      13,
+      0.15,
+      0.0
+    ],
+    "potato__healthy": [
+      4,
+      0.0,
+      0.0
+    ],
+    "potato__late_blight": [
+      13,
+      0.08,
+      0.08
+    ],
+    "raspberry__healthy": [
+      4,
+      0.0,
+      0.0
+    ],
+    "soybean__healthy": [
+      56,
+      0.04,
+      0.04
+    ],
+    "squash__powdery_mildew": [
+      23,
+      0.0,
+      0.0
+    ],
+    "strawberry__healthy": [
+      7,
+      0.0,
+      0.0
+    ],
+    "strawberry__leaf_scorch": [
+      19,
+      0.11,
+      0.11
+    ],
+    "tomato__bacterial_spot": [
+      28,
+      0.32,
+      0.21
+    ],
+    "tomato__early_blight": [
+      9,
+      0.67,
+      0.33
+    ],
+    "tomato__healthy": [
+      16,
+      0.06,
+      0.0
+    ],
+    "tomato__late_blight": [
+      24,
+      0.5,
+      0.38
+    ],
+    "tomato__leaf_mold": [
+      10,
+      0.7,
+      0.4
+    ],
+    "tomato__mosaic_virus": [
+      3,
+      0.0,
+      0.0
+    ],
+    "tomato__septoria_leaf_spot": [
+      18,
+      0.22,
+      0.06
+    ],
+    "tomato__spider_mites": [
+      20,
+      0.0,
+      0.0
+    ],
+    "tomato__target_spot": [
+      10,
+      0.0,
+      0.0
+    ],
+    "tomato__yellow_leaf_curl_virus": [
+      68,
+      0.84,
+      0.41
+    ]
+  }
+}

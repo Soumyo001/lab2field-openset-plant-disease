@@ -1,0 +1,59 @@
+{
+  "n_plantvillage_rows": 54096,
+  "leaf_id_status": {
+    "matched_by_class": 4343,
+    "unique": 36629,
+    "not_in_map": 13124
+  },
+  "n_leaf_groups": 19963,
+  "images_per_leaf": {
+    "1": 11797,
+    "2": 451,
+    "3": 209,
+    "4": 5434,
+    "5": 86,
+    "6": 412,
+    "7": 283,
+    "8": 327,
+    "9": 295,
+    "10": 205,
+    "11": 99,
+    "12": 84,
+    "13": 38,
+    "14": 51,
+    "15": 48,
+    "16": 18,
+    "17": 19,
+    "18": 23,
+    "19": 14,
+    "20": 27,
+    "21": 15,
+    "22": 12,
+    "23": 7,
+    "24": 5,
+    "25": 1,
+    "28": 1,
+    "29": 1,
+    "32": 1
+  },
+  "leaf_groups_with_more_than_one_class": 0,
+  "leaf_groups_spanning_splits": 0,
+  "eval_images_whose_leaf_is_in_pv_train": {
+    "pv_val": {
+      "n": 0,
+      "of": 5410,
+      "share": 0.0
+    },
+    "pv_test": {
+      "n": 0,
+      "of": 5412,
+      "share": 0.0
+    }
+  },
+  "multi_image_leaves_already_inside_one_split_group": [
+    0,
+    8166
+  ],
+  "examples_spanning": [],
+  "examples_multi_class": []
+}

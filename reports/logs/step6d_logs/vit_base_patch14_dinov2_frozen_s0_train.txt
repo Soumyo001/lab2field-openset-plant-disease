@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  1 | train loss 0.8906 acc 0.7819 | val acc 0.9680 nll 0.1281 | 317 img/s 2.6 min  *best
+epoch  2 | train loss 0.1638 acc 0.9521 | val acc 0.9719 nll 0.0875 | 318 img/s 2.6 min  *best
+epoch  3 | train loss 0.1241 acc 0.9622 | val acc 0.9769 nll 0.0684 | 318 img/s 2.6 min  *best
+epoch  4 | train loss 0.1079 acc 0.9664 | val acc 0.9824 nll 0.0564 | 318 img/s 2.6 min  *best
+epoch  5 | train loss 0.0955 acc 0.9702 | val acc 0.9860 nll 0.0482 | 340 img/s 2.4 min  *best
+epoch  6 | train loss 0.0884 acc 0.9719 | val acc 0.9876 nll 0.0436 | 349 img/s 2.3 min  *best
+epoch  7 | train loss 0.0802 acc 0.9757 | val acc 0.9887 nll 0.0411 | 348 img/s 2.3 min  *best
+epoch  8 | train loss 0.0744 acc 0.9779 | val acc 0.9885 nll 0.0389 | 359 img/s 2.3 min  *best
+epoch  9 | train loss 0.0738 acc 0.9783 | val acc 0.9893 nll 0.0379 | 356 img/s 2.3 min  *best
+epoch 10 | train loss 0.0710 acc 0.9789 | val acc 0.9895 nll 0.0374 | 356 img/s 2.3 min  *best
+pv_val   : n=  5410  known-label accuracy 0.9895  nll 0.0374  feat dim 768
+pv_test  : n=  5412  known-label accuracy 0.9880  nll 0.0410  feat dim 768
+field_dev: n=  5738  known-label accuracy 0.3850  nll 3.0694  feat dim 768
+best epoch 10 (val nll 0.0374, val acc 0.9895)
+Saved -> ./results/step6/runs/vit_base_patch14_dinov2_frozen_s0

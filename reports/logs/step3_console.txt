@@ -1,0 +1,9 @@
+usable images: 75426 | K = 38 labels over 14 crops
+ plantvillage: {'source_known': 54305}
+     plantdoc: {'excluded': 1, 'field_known': 2578}
+    plantwild: {'field_unknown_far': 8051, 'field_known': 7572, 'field_unknown_near': 2813, 'excluded': 106}
+images per role: {'source_known': 54305, 'excluded': 107, 'field_known': 10150, 'field_unknown_far': 8051, 'field_unknown_near': 2813}
+distinct labels per role: {'source_known': 38, 'excluded': 2, 'field_known': 34, 'field_unknown_far': 44, 'field_unknown_near': 11}
+field_known images whose match is only 'approx': 1206
+known labels with NO field test images: ['grape__esca', 'grape__isariopsis_leaf_spot', 'peach__bacterial_spot', 'tomato__target_spot']
+Saved -> ./results/step3

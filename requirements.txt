@@ -1,8 +1,19 @@
-huggingface_hub==2.5.0
-ImageHash==4.3.2
-numpy==2.5.5
-pillow==13.0.0
-psutil==7.2.2
-timm==1.0.31
+# Exact versions of the reference run (Python 3.12.9, Linux, RTX 3060).
+# If the default CUDA build of torch does not fit your NVIDIA driver, install torch / torchvision
+# for your CUDA version from https://pytorch.org first, then run: pip install -r requirements.txt
 torch==2.15.0
 torchvision==0.29.2
+timm==1.0.31
+open_clip_torch==4.3.0
+huggingface_hub==2.5.0
+safetensors==0.8.0
+ftfy==6.3.1
+regex==2026.12.10
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pillow==13.0.0
+ImageHash==4.3.2
+matplotlib==3.11.2
+psutil==7.2.2
+pytest==9.2.0

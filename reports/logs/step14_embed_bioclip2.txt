@@ -1,0 +1,4 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+text: 38 classes x 768 dims, logit scale 100.0; e.g. 'a photo of a apple leaf with black rot.'
+field_test n= 13462  dim 768  zero-shot acc (knowns) 0.4447
+Saved -> ./results/step12/emb/bioclip2

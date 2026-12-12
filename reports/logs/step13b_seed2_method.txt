@@ -1,0 +1,22 @@
+predictions from results/step12/ens/bio_zs+dino_lp_s2: field-known accuracy 0.5328  (known 2701, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+bio_cos              0.4166     0.3564     0.4372     0.6549     0.8044
+dino                 0.3991     0.3452     0.4175     0.6165     0.7717
+method               0.4389     0.3776     0.4598     0.6803     0.8410
+
+paired difference vs 'bio_cos' [95% CI]  (* = CI excludes 0)
+  dino:
+    oscr_all -0.0175 [-0.0094, -0.0094]*
+    oscr_near -0.0113 [-0.0056, -0.0056]*
+    oscr_far -0.0197 [-0.0107, -0.0107]*
+    auroc_near -0.0384 [-0.0405, -0.0405]*
+    auroc_far -0.0327 [-0.0272, -0.0272]*
+  method:
+    oscr_all +0.0223 [+0.0266, +0.0266]*
+    oscr_near +0.0211 [+0.0251, +0.0251]*
+    oscr_far +0.0226 [+0.0271, +0.0271]*
+    auroc_near +0.0254 [+0.0267, +0.0267]*
+    auroc_far +0.0366 [+0.0398, +0.0398]*
+
+Saved -> ./results/step13/seed2_method.json

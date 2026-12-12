@@ -1,0 +1,15 @@
+epoch  1 | train loss 0.9998 acc 0.7641 | val acc 0.9617 nll 0.1610 | 488 img/s 1.7 min  *best
+epoch  2 | train loss 0.1716 acc 0.9556 | val acc 0.9769 nll 0.0889 | 465 img/s 1.7 min  *best
+epoch  3 | train loss 0.1206 acc 0.9650 | val acc 0.9767 nll 0.0774 | 328 img/s 2.4 min  *best
+epoch  4 | train loss 0.1036 acc 0.9705 | val acc 0.9832 nll 0.0577 | 449 img/s 1.8 min  *best
+epoch  5 | train loss 0.0930 acc 0.9724 | val acc 0.9817 nll 0.0601 | 494 img/s 1.6 min
+epoch  6 | train loss 0.0808 acc 0.9771 | val acc 0.9882 nll 0.0464 | 490 img/s 1.7 min  *best
+epoch  7 | train loss 0.0769 acc 0.9785 | val acc 0.9876 nll 0.0431 | 472 img/s 1.7 min  *best
+epoch  8 | train loss 0.0705 acc 0.9795 | val acc 0.9891 nll 0.0409 | 471 img/s 1.7 min  *best
+epoch  9 | train loss 0.0682 acc 0.9805 | val acc 0.9889 nll 0.0411 | 503 img/s 1.6 min
+epoch 10 | train loss 0.0673 acc 0.9812 | val acc 0.9889 nll 0.0404 | 502 img/s 1.6 min  *best
+pv_val   : n=  5410  known-label accuracy 0.9889  nll 0.0404  feat dim 768
+pv_test  : n=  5412  known-label accuracy 0.9887  nll 0.0445  feat dim 768
+field_dev: n=  5738  known-label accuracy 0.3676  nll 3.0967  feat dim 768
+best epoch 10 (val nll 0.0404, val acc 0.9889)
+Saved -> ./results/step6/runs/vit_base_patch16_224_frozen_s0

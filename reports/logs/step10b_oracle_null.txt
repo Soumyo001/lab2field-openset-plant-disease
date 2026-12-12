@@ -1,0 +1,11 @@
+vit_base_patch14_dinov2_frozen_s0 / field_dev: known 2701, in crops with >= 2 classes 2238 (single-class crops excluded from the same-crop null: ['blueberry', 'citrus', 'raspberry', 'soybean', 'squash'])
+
+standard view : hit 0.3850 | excess vs same-crop null 0.2220 | excess vs global null 0.3684
+
+views                   hit  #cls null_crop  excess | FRAMING SIGNAL (same-crop) [95% CI]   | signal (global null)
+all 27 views         0.6375  3.20    0.3302  0.2645 | +0.0425 [+0.0222, +0.0646]      | +0.1998 [+0.1824, +0.2175]
+9 views, scale 1.0   0.4339  1.32    0.1628  0.2403 | +0.0183 [+0.0040, +0.0316]      | +0.0416 [+0.0308, +0.0523]
+9 views, scale 0.7   0.5468  2.07    0.2346  0.2717 | +0.0497 [+0.0309, +0.0676]      | +0.1374 [+0.1233, +0.1523]
+9 views, scale 0.5   0.6020  2.82    0.3002  0.2566 | +0.0346 [+0.0140, +0.0577]      | +0.1735 [+0.1576, +0.1910]
+
+Saved -> ./results/step10/oracle_null_vit_base_patch14_dinov2_frozen_s0_field_dev.json

@@ -1,0 +1,21 @@
+n_sample: 600
+shift_within_1px_share: 0.997
+most_common_shifts: [[[0, 0], 582], [[1, 0], 8], [[0, 1], 6], [[0, -1], 2], [[0, -2], 1], [[18, 20], 1]]
+r_grey_quantiles_5_25_50_75_95: [0.622, 0.807, 0.879, 0.933, 0.978]
+r_channel_min_quantiles_5_25_50_75_95: [0.581, 0.766, 0.837, 0.898, 0.951]
+among_aligned_r_grey_below_0.9: 352
+among_aligned_r_channel_min_below_0.9: 454
+keep_rate_v1: 0.387
+keep_rate_new: 0.222
+keep rate per class [n, v1, new] (lowest v1 first):
+   apple__black_rot                              [7, 0.0, 0.0]
+   corn__healthy                                 [12, 0.0, 0.0]
+   grape__healthy                                [4, 0.0, 0.0]
+   grape__isariopsis_leaf_spot                   [13, 0.0, 0.0]
+   potato__healthy                               [4, 0.0, 0.0]
+   raspberry__healthy                            [4, 0.0, 0.0]
+   squash__powdery_mildew                        [23, 0.0, 0.0]
+   strawberry__healthy                           [7, 0.0, 0.0]
+   tomato__mosaic_virus                          [3, 0.0, 0.0]
+   tomato__spider_mites                          [20, 0.0, 0.0]
+Saved -> ./results/step8/alignment

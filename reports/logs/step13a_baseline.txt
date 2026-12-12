@@ -1,0 +1,8 @@
+predictions from vit_base_patch14_dinov2_frozen_s0: field-known accuracy 0.3850  (known 2701, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+dino_maxlogit        0.3226     0.2997     0.3304     0.6490     0.7611
+
+paired difference vs 'dino_maxlogit' [95% CI]  (* = CI excludes 0)
+
+Saved -> ./results/step13/open_score_baseline.json

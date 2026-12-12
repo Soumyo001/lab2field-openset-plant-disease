@@ -1,0 +1,221 @@
+{
+  "thresholds": {
+    "dup": 0.7,
+    "possible": 0.5
+  },
+  "edges": {
+    "dup_pairs": 1500,
+    "possible_pairs": 267,
+    "same_page_images": 4178
+  },
+  "n_duplicate_clusters": 1132,
+  "duplicate_cluster_sizes": {
+    "2": 1002,
+    "3": 103,
+    "4": 17,
+    "5": 6,
+    "6": 3,
+    "11": 1
+  },
+  "duplicate_cluster_kinds": {
+    "contains_plantvillage_and_field": 25,
+    "same_label": 685,
+    "conflicting_labels": 447
+  },
+  "original_split_leakage": {
+    "clusters_spanning_test_and_train_or_val": {
+      "plantwild": 198,
+      "plantdoc": 15
+    },
+    "test_images_with_a_copy_in_train_or_val": {
+      "plantwild": 209,
+      "plantdoc": 15
+    }
+  },
+  "excluded_by_reason_and_dataset": {
+    "taxonomy": {
+      "plantdoc": 1,
+      "plantwild": 106
+    },
+    "copy_of_plantvillage": {
+      "plantwild": 25
+    },
+    "conflicting_labels": {
+      "plantdoc": 146,
+      "plantwild": 869
+    },
+    "duplicate": {
+      "plantvillage": 209,
+      "plantdoc": 79,
+      "plantwild": 427
+    }
+  },
+  "kept_per_role": {
+    "source_known": 54096,
+    "field_known": 9127,
+    "field_unknown_far": 7633,
+    "field_unknown_near": 2708
+  },
+  "kept_per_dataset": {
+    "plantvillage": 54096,
+    "plantdoc": 2353,
+    "plantwild": 17115
+  },
+  "field_known_kept_per_label": {
+    "apple__black_rot": 155,
+    "apple__cedar_apple_rust": 372,
+    "apple__healthy": 516,
+    "apple__scab": 366,
+    "bell_pepper__bacterial_spot": 173,
+    "bell_pepper__healthy": 289,
+    "blueberry__healthy": 385,
+    "cherry__healthy": 332,
+    "cherry__powdery_mildew": 100,
+    "citrus__huanglongbing": 235,
+    "corn__common_rust": 322,
+    "corn__gray_leaf_spot": 237,
+    "corn__healthy": 153,
+    "corn__northern_leaf_blight": 346,
+    "grape__black_rot": 271,
+    "grape__healthy": 263,
+    "peach__healthy": 260,
+    "potato__early_blight": 246,
+    "potato__healthy": 246,
+    "potato__late_blight": 287,
+    "raspberry__healthy": 289,
+    "soybean__healthy": 288,
+    "squash__powdery_mildew": 361,
+    "strawberry__healthy": 284,
+    "strawberry__leaf_scorch": 69,
+    "tomato__bacterial_spot": 326,
+    "tomato__early_blight": 326,
+    "tomato__healthy": 270,
+    "tomato__late_blight": 342,
+    "tomato__leaf_mold": 300,
+    "tomato__mosaic_virus": 221,
+    "tomato__septoria_leaf_spot": 282,
+    "tomato__spider_mites": 2,
+    "tomato__yellow_leaf_curl_virus": 213
+  },
+  "largest_duplicate_clusters": [
+    {
+      "size": 11,
+      "labels": {
+        "citrus__huanglongbing": 11
+      }
+    },
+    {
+      "size": 6,
+      "labels": {
+        "tomato__early_blight": 3,
+        "tomato__bacterial_spot": 1,
+        "celery__early_blight": 1,
+        "tomato__septoria_leaf_spot": 1
+      }
+    },
+    {
+      "size": 6,
+      "labels": {
+        "tomato__early_blight": 3,
+        "potato__early_blight": 2,
+        "tomato__septoria_leaf_spot": 1
+      }
+    },
+    {
+      "size": 6,
+      "labels": {
+        "cherry__leaf_spot": 1,
+        "tomato__bacterial_spot": 1,
+        "eggplant__cercospora_leaf_spot": 1,
+        "tomato__septoria_leaf_spot": 1
+      }
+    },
+    {
+      "size": 5,
+      "labels": {
+        "tomato__early_blight": 2,
+        "potato__early_blight": 1,
+        "tomato__bacterial_spot": 1,
+        "tomato__late_blight": 1
+      }
+    }
+  ],
+  "split_group_sizes": {
+    "1": 69406,
+    "2": 1699,
+    "3": 364,
+    "4": 123,
+    "5": 52,
+    "6": 33,
+    "7": 19,
+    "8": 5,
+    "9": 5,
+    "10": 1,
+    "11": 6,
+    "12": 3,
+    "14": 2,
+    "16": 1,
+    "17": 2,
+    "19": 1,
+    "23": 2
+  },
+  "largest_split_groups": [
+    {
+      "size": 23,
+      "datasets": {
+        "plantdoc": 2,
+        "plantwild": 21
+      },
+      "labels": {
+        "tomato__bacterial_spot": 5,
+        "tomato__septoria_leaf_spot": 5,
+        "tomato__early_blight": 4,
+        "eggplant__cercospora_leaf_spot": 4
+      }
+    },
+    {
+      "size": 23,
+      "datasets": {
+        "plantwild": 23
+      },
+      "labels": {
+        "cherry__healthy": 23
+      }
+    },
+    {
+      "size": 19,
+      "datasets": {
+        "plantdoc": 4,
+        "plantwild": 15
+      },
+      "labels": {
+        "potato__early_blight": 8,
+        "tomato__early_blight": 6,
+        "tomato__late_blight": 2,
+        "tomato__bacterial_spot": 1
+      }
+    },
+    {
+      "size": 17,
+      "datasets": {
+        "plantdoc": 2,
+        "plantwild": 15
+      },
+      "labels": {
+        "tomato__early_blight": 5,
+        "tomato__late_blight": 5,
+        "tomato__leaf_mold": 3,
+        "tomato__bacterial_spot": 1
+      }
+    },
+    {
+      "size": 17,
+      "datasets": {
+        "plantwild": 17
+      },
+      "labels": {
+        "blueberry__healthy": 17
+      }
+    }
+  ]
+}

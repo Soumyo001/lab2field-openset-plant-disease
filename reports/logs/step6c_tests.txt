@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.2.0, pluggy-1.7.0 -- ~/.pyenv/versions/venv-3.12.9/bin/python
+cachedir: .pytest_cache
+rootdir: .
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests/test_metrics.py::test_accuracy_and_macro_f1_by_hand PASSED         [  5%]
+tests/test_metrics.py::test_macro_f1_matches_sklearn_with_absent_predicted_class PASSED [ 11%]
+tests/test_metrics.py::test_per_class_accuracy_min_n PASSED              [ 16%]
+tests/test_metrics.py::test_auroc_by_hand PASSED                         [ 22%]
+tests/test_metrics.py::test_auroc_matches_sklearn_with_ties PASSED       [ 27%]
+tests/test_metrics.py::test_fpr_at_95_by_hand PASSED                     [ 33%]
+tests/test_metrics.py::test_oscr_by_hand PASSED                          [ 38%]
+tests/test_metrics.py::test_oscr_tie_is_diagonal PASSED                  [ 44%]
+tests/test_metrics.py::test_oscr_equals_auroc_when_all_correct PASSED    [ 50%]
+tests/test_metrics.py::test_oscr_equals_accuracy_when_perfectly_separated PASSED [ 55%]
+tests/test_metrics.py::test_resample_keeps_groups_whole PASSED           [ 61%]
+tests/test_metrics.py::test_bootstrap_ci_width_matches_theory PASSED     [ 66%]
+tests/test_metrics.py::test_bootstrap_constant_metric PASSED             [ 72%]
+tests/test_scores.py::test_logit_scores_by_hand PASSED                   [ 77%]
+tests/test_scores.py::test_logit_scores_stable_for_huge_logits PASSED    [ 83%]
+tests/test_scores.py::test_mahalanobis_matches_brute_force PASSED        [ 88%]
+tests/test_scores.py::test_knn_matches_brute_force PASSED                [ 94%]
+tests/test_scores.py::test_known_is_higher PASSED                        [100%]
+
+============================== 18 passed in 3.98s ==============================

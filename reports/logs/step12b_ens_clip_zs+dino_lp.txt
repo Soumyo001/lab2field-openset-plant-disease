@@ -1,0 +1,5 @@
+split        acc A   acc B  acc ens   agree(A,B)
+pv_val      0.2874  0.9895   0.9882   agree(A,B) 0.287
+pv_test     0.2938  0.9880   0.9860   agree(A,B) 0.294
+field_dev   0.4917  0.3850   0.5516   agree(A,B) 0.193
+Saved -> ./results/step12/ens/clip_zs+dino_lp

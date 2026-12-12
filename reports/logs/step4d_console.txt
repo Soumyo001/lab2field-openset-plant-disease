@@ -1,0 +1,9 @@
+edges: {'dup_pairs': 1500, 'possible_pairs': 267, 'same_page_images': 4178}
+n_duplicate_clusters: 1132
+duplicate_cluster_kinds: {'contains_plantvillage_and_field': 25, 'same_label': 685, 'conflicting_labels': 447}
+original_split_leakage: {'clusters_spanning_test_and_train_or_val': {'plantwild': 198, 'plantdoc': 15}, 'test_images_with_a_copy_in_train_or_val': {'plantwild': 209, 'plantdoc': 15}}
+excluded_by_reason_and_dataset: {'taxonomy': {'plantdoc': 1, 'plantwild': 106}, 'copy_of_plantvillage': {'plantwild': 25}, 'conflicting_labels': {'plantdoc': 146, 'plantwild': 869}, 'duplicate': {'plantvillage': 209, 'plantdoc': 79, 'plantwild': 427}}
+kept_per_role: {'source_known': 54096, 'field_known': 9127, 'field_unknown_far': 7633, 'field_unknown_near': 2708}
+largest duplicate clusters: [11, 6, 6, 6, 5]
+largest split groups: [23, 23, 19, 17, 17]
+Saved -> ./results/step4

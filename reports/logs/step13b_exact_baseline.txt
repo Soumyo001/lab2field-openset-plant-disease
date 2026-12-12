@@ -1,0 +1,9 @@
+--exact-only: dropping 329 approx-match knowns of 2701 (match values among knowns: ['approx', 'exact'])
+predictions from vit_base_patch14_dinov2_frozen_s0: field-known accuracy 0.4094  (known 2372, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+dino                 0.3411     0.3161     0.3496     0.6348     0.7514
+
+paired difference vs 'dino' [95% CI]  (* = CI excludes 0)
+
+Saved -> ./results/step13/exact_baseline.json

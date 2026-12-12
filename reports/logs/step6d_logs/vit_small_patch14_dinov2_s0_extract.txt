@@ -1,0 +1,2 @@
+pv_train : n= 43274  known-label accuracy 0.9994  nll 0.0025
+Saved -> ./results/step6/runs/vit_small_patch14_dinov2_s0

@@ -1,0 +1,3 @@
+pv_train rows 43274, with mask 41111 (95.0%), fragmented 313 (0.8%) -> composited 40798 (94.3% of pv_train)
+most fragmented classes: corn__healthy 1/5, tomato__late_blight 81/1511, strawberry__leaf_scorch 36/860, tomato__early_blight 31/796, corn__gray_leaf_spot 12/400, peach__healthy 5/287, tomato__mosaic_virus 5/299, bell_pepper__bacterial_spot 11/799
+Saved -> ./results/step9/composite_preview.jpg and fragmented_examples.jpg

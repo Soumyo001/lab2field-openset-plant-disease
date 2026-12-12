@@ -1,0 +1,12 @@
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=10.
+  warnings.warn(
+split_x_role: {'field_dev': {'field_known': 2701, 'field_unknown_far': 2263, 'field_unknown_near': 774}, 'field_test': {'field_known': 6328, 'field_unknown_far': 5248, 'field_unknown_near': 1886}, 'pv_test': {'source_known': 5412}, 'pv_train': {'source_known': 43274}, 'pv_val': {'source_known': 5410}}
+pv_leaf_id_how: {'matched_by_class': 4343, 'unique': 36629, 'not_in_map': 13124}
+pv_groups: {'n': 19957, 'largest': 32, 'size_hist': {1: 11796, 2: 451, 3: 209, 4: 5428, 5: 87, 6: 411, 7: 281, 8: 328, 9: 295, 10: 205, 11: 99, 12: 84, 13: 38, 14: 52, 15: 48, 16: 18, 17: 19, 18: 24, 19: 14, 20: 27, 21: 15, 22: 12, 23: 7, 24: 5, 25: 1, 28: 1, 29: 1, 32: 1}}
+dropped: {'group_with_plantvillage | field_known': 89, 'unknown_labels_on_both_sides | field_known': 9, 'unknown_labels_on_both_sides | field_unknown_far': 105, 'group_with_plantvillage | field_unknown_far': 17, 'unknown_labels_on_both_sides | field_unknown_near': 45, 'group_with_plantvillage | field_unknown_near': 3}
+groups_forced_by_unknown_label: 9202
+unknown_balance: {'field_unknown_near | field_dev': {'labels': 4, 'images': 774, 'healthy_image_share': 0.0}, 'field_unknown_near | field_test': {'labels': 7, 'images': 1886, 'healthy_image_share': 0.213}, 'field_unknown_far | field_dev': {'labels': 14, 'images': 2263, 'healthy_image_share': 0.606}, 'field_unknown_far | field_test': {'labels': 30, 'images': 5248, 'healthy_image_share': 0.582}}
+pv_labels_per_split: {'pv_train': 38, 'pv_val': 38, 'pv_test': 38}
+pv_min_images_per_label: {'pv_train': 120, 'pv_val': 16, 'pv_test': 16}
+leak checks: passed (split_group, dup_cluster, leaf_id, unknown-label disjointness)
+Saved -> ./results/step5

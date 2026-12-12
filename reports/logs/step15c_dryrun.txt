@@ -1,0 +1,28 @@
+
+[1m=== preflight[0m
+python 3.12.9
+GPU NVIDIA GeForce RTX 3060, 11.6 GB
+free disk here: 26 GB (a run from nothing needs ~20 GB: data 7, cache 2, models 4, results + checkpoints 3)
+
+[1m=== plan: published splits, seeds [0 1 2]; remaining compute ~0h 08min (+ downloads)[0m
+  [skip] download_plantvillage (outputs already exist)
+  [skip] download_plantdoc (outputs already exist)
+  [skip] download_plantwild (outputs already exist)
+  [plan] verify_data (~0h 04min):  python scripts/verify_data.py
+  [plan] unit_tests (~0h 01min):  python -m pytest -q tests
+  [skip] build_cache (outputs already exist)
+  [skip] train_vit_base_patch14_dinov2_frozen_s0 (outputs already exist)
+  [skip] extract_field_test_vit_base_patch14_dinov2_frozen_s0 (outputs already exist)
+  [skip] train_vit_base_patch14_dinov2_frozen_s1 (outputs already exist)
+  [skip] extract_field_test_vit_base_patch14_dinov2_frozen_s1 (outputs already exist)
+  [skip] train_vit_base_patch14_dinov2_frozen_s2 (outputs already exist)
+  [skip] extract_field_test_vit_base_patch14_dinov2_frozen_s2 (outputs already exist)
+  [skip] embed_bioclip2 (outputs already exist)
+  [skip] embed_clip_l14 (outputs already exist)
+  [plan] final_eval_field_dev (~0h 01min):  python scripts/final_eval.py --split field_dev --seeds 0 1 2
+  [plan] final_eval_field_test (~0h 02min):  python scripts/final_eval.py --split field_test --final --seeds 0 1 2
+  [plan] final_eval_field_test_exact (~0h 02min):  python scripts/final_eval.py --split field_test --final --exact-only --seeds 0 1 2
+  [plan] breakdown_field_dev (~0h 01min):  python scripts/breakdown.py --split field_dev --seeds 0 1 2
+  [plan] breakdown_field_test (~0h 01min):  python scripts/breakdown.py --split field_test --final --seeds 0 1 2
+  [plan] make_report (~0h 01min):  python scripts/make_report.py
+  [plan] check_reproduction (~0h 01min):  python scripts/check_reproduction.py

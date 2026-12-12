@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+epoch  1 | train loss 2.7936 acc 0.2914 | val acc 0.7654 nll 0.9055 | 237 img/s 3.2 min  *best
+epoch  2 | train loss 0.4549 acc 0.8768 | val acc 0.9656 nll 0.1282 | 394 img/s 1.9 min  *best
+epoch  3 | train loss 0.1905 acc 0.9438 | val acc 0.9773 nll 0.0708 | 368 img/s 2.0 min  *best
+epoch  4 | train loss 0.1340 acc 0.9600 | val acc 0.9756 nll 0.0750 | 353 img/s 2.1 min
+epoch  5 | train loss 0.1124 acc 0.9651 | val acc 0.9824 nll 0.0528 | 353 img/s 2.1 min  *best
+epoch  6 | train loss 0.1023 acc 0.9683 | val acc 0.9832 nll 0.0510 | 353 img/s 2.1 min  *best
+epoch  7 | train loss 0.0896 acc 0.9732 | val acc 0.9832 nll 0.0528 | 353 img/s 2.1 min
+epoch  8 | train loss 0.0825 acc 0.9744 | val acc 0.9845 nll 0.0498 | 353 img/s 2.1 min  *best
+epoch  9 | train loss 0.0775 acc 0.9764 | val acc 0.9847 nll 0.0448 | 353 img/s 2.1 min  *best
+epoch 10 | train loss 0.0773 acc 0.9763 | val acc 0.9848 nll 0.0445 | 352 img/s 2.1 min  *best
+pv_val   : n=  5410  known-label accuracy 0.9848  nll 0.0445  feat dim 2048
+pv_test  : n=  5412  known-label accuracy 0.9891  nll 0.0366  feat dim 2048
+field_dev: n=  5738  known-label accuracy 0.1907  nll 4.0543  feat dim 2048
+best epoch 10 (val nll 0.0445, val acc 0.9848)
+Saved -> ./results/step6/runs/resnet50_s0

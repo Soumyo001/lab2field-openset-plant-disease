@@ -1,0 +1,427 @@
+{
+  "rule": "v2: shift<=1px, leaf 5-95%",
+  "n_kept": 5141,
+  "excluded": {
+    "shifted": 8,
+    "leaf_too_small": 2,
+    "leaf_too_large": 142,
+    "size_mismatch": 0
+  },
+  "kept_per_class": {
+    "apple__black_rot": [
+      61,
+      61
+    ],
+    "apple__cedar_apple_rust": [
+      28,
+      28
+    ],
+    "apple__healthy": [
+      165,
+      165
+    ],
+    "apple__scab": [
+      64,
+      64
+    ],
+    "bell_pepper__bacterial_spot": [
+      98,
+      98
+    ],
+    "bell_pepper__healthy": [
+      147,
+      149
+    ],
+    "blueberry__healthy": [
+      149,
+      149
+    ],
+    "cherry__healthy": [
+      87,
+      88
+    ],
+    "cherry__powdery_mildew": [
+      108,
+      108
+    ],
+    "citrus__huanglongbing": [
+      541,
+      544
+    ],
+    "corn__gray_leaf_spot": [
+      51,
+      51
+    ],
+    "corn__healthy": [
+      0,
+      116
+    ],
+    "corn__northern_leaf_blight": [
+      90,
+      98
+    ],
+    "grape__black_rot": [
+      116,
+      116
+    ],
+    "grape__esca": [
+      136,
+      136
+    ],
+    "grape__healthy": [
+      42,
+      42
+    ],
+    "grape__isariopsis_leaf_spot": [
+      108,
+      108
+    ],
+    "peach__bacterial_spot": [
+      229,
+      230
+    ],
+    "peach__healthy": [
+      37,
+      37
+    ],
+    "potato__early_blight": [
+      100,
+      100
+    ],
+    "potato__healthy": [
+      16,
+      16
+    ],
+    "potato__late_blight": [
+      100,
+      100
+    ],
+    "raspberry__healthy": [
+      34,
+      34
+    ],
+    "soybean__healthy": [
+      503,
+      505
+    ],
+    "squash__powdery_mildew": [
+      176,
+      183
+    ],
+    "strawberry__healthy": [
+      44,
+      44
+    ],
+    "strawberry__leaf_scorch": [
+      104,
+      111
+    ],
+    "tomato__bacterial_spot": [
+      216,
+      216
+    ],
+    "tomato__early_blight": [
+      100,
+      100
+    ],
+    "tomato__healthy": [
+      158,
+      158
+    ],
+    "tomato__late_blight": [
+      187,
+      189
+    ],
+    "tomato__leaf_mold": [
+      96,
+      96
+    ],
+    "tomato__mosaic_virus": [
+      37,
+      37
+    ],
+    "tomato__septoria_leaf_spot": [
+      176,
+      177
+    ],
+    "tomato__spider_mites": [
+      168,
+      168
+    ],
+    "tomato__target_spot": [
+      140,
+      140
+    ],
+    "tomato__yellow_leaf_curl_virus": [
+      529,
+      531
+    ]
+  },
+  "n_backgrounds": 2263,
+  "runs": {
+    "vit_base_patch14_dinov2_frozen_s0": {
+      "original": {
+        "acc": [
+          0.9876,
+          0.9833,
+          0.9916
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.965,
+          "MaxLogit": 0.9613,
+          "Energy": 0.9579
+        }
+      },
+      "black": {
+        "acc": [
+          0.9381,
+          0.9281,
+          0.9474
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9206,
+          "MaxLogit": 0.9228,
+          "Energy": 0.9175
+        },
+        "acc_change_vs_original": [
+          -0.0494,
+          -0.0585,
+          -0.0419
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9465,
+          0.9374,
+          0.9548
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9156,
+          "MaxLogit": 0.9173,
+          "Energy": 0.9123
+        },
+        "acc_change_vs_original": [
+          -0.041,
+          -0.0487,
+          -0.0337
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.7497,
+          0.7336,
+          0.7656
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.7747,
+          "MaxLogit": 0.7242,
+          "Energy": 0.7093
+        },
+        "acc_change_vs_original": [
+          -0.2379,
+          -0.2539,
+          -0.2228
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "vit_small_patch14_dinov2_frozen_s0": {
+      "original": {
+        "acc": [
+          0.9817,
+          0.9768,
+          0.9863
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9282,
+          "MaxLogit": 0.8413,
+          "Energy": 0.8243
+        }
+      },
+      "black": {
+        "acc": [
+          0.8812,
+          0.867,
+          0.8948
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.834,
+          "MaxLogit": 0.7361,
+          "Energy": 0.7172
+        },
+        "acc_change_vs_original": [
+          -0.1006,
+          -0.1133,
+          -0.0888
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9284,
+          0.9178,
+          0.9379
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.8514,
+          "MaxLogit": 0.756,
+          "Energy": 0.7382
+        },
+        "acc_change_vs_original": [
+          -0.0533,
+          -0.0631,
+          -0.0454
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.6921,
+          0.6757,
+          0.7093
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.6808,
+          "MaxLogit": 0.5447,
+          "Energy": 0.5231
+        },
+        "acc_change_vs_original": [
+          -0.2896,
+          -0.3056,
+          -0.2732
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "vit_small_patch14_dinov2_s0": {
+      "original": {
+        "acc": [
+          0.9977,
+          0.996,
+          0.9992
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.988,
+          "MaxLogit": 0.9969,
+          "Energy": 0.9971
+        }
+      },
+      "black": {
+        "acc": [
+          0.646,
+          0.6214,
+          0.6699
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.6865,
+          "MaxLogit": 0.7632,
+          "Energy": 0.7739
+        },
+        "acc_change_vs_original": [
+          -0.3517,
+          -0.3764,
+          -0.3278
+        ]
+      },
+      "color": {
+        "acc": [
+          0.491,
+          0.4706,
+          0.51
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.5517,
+          "MaxLogit": 0.5488,
+          "Energy": 0.5453
+        },
+        "acc_change_vs_original": [
+          -0.5067,
+          -0.5273,
+          -0.4874
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.4396,
+          0.4164,
+          0.4627
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.5717,
+          "MaxLogit": 0.5858,
+          "Energy": 0.5866
+        },
+        "acc_change_vs_original": [
+          -0.5581,
+          -0.5814,
+          -0.5352
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "resnet50_s0": {
+      "original": {
+        "acc": [
+          0.9885,
+          0.9843,
+          0.9921
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9846,
+          "MaxLogit": 0.9923,
+          "Energy": 0.9923
+        }
+      },
+      "black": {
+        "acc": [
+          0.8778,
+          0.8615,
+          0.8945
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.922,
+          "MaxLogit": 0.9334,
+          "Energy": 0.9285
+        },
+        "acc_change_vs_original": [
+          -0.1107,
+          -0.1271,
+          -0.0947
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9115,
+          0.9005,
+          0.9221
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9039,
+          "MaxLogit": 0.8852,
+          "Energy": 0.8729
+        },
+        "acc_change_vs_original": [
+          -0.077,
+          -0.0873,
+          -0.0678
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.8494,
+          0.8342,
+          0.8644
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.8534,
+          "MaxLogit": 0.8315,
+          "Energy": 0.8112
+        },
+        "acc_change_vs_original": [
+          -0.1391,
+          -0.1532,
+          -0.1257
+        ]
+      },
+      "background_reliance_shown": true
+    }
+  }
+}

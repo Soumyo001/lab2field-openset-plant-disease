@@ -1,0 +1,2 @@
+pv_train : n= 43274  known-label accuracy 0.9999  nll 0.0004
+Saved -> ./results/step6/runs/convnext_tiny_s0

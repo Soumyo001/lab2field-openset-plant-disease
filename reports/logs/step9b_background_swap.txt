@@ -1,0 +1,20 @@
+pv_test pairs 5293 -> kept 5141; excluded {'shifted': 8, 'leaf_too_small': 2, 'leaf_too_large': 142, 'size_mismatch': 0}; leaf share median 0.45; backgrounds 2263
+lowest per-class keep rates: corn__healthy 0/116, corn__northern_leaf_blight 90/98, strawberry__leaf_scorch 104/111, squash__powdery_mildew 176/183, bell_pepper__healthy 147/149
+
+vit_base_patch14_dinov2_frozen_comp0.5_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.985 [0.981, 0.990]                                    0.957 / 0.957 / 0.953
+  black     0.968 [0.961, 0.975]          -0.018 [-0.023, -0.013]   0.939 / 0.945 / 0.942
+  color     0.977 [0.971, 0.982]          -0.009 [-0.014, -0.005]   0.943 / 0.945 / 0.941
+  clutter   0.790 [0.775, 0.805]          -0.195 [-0.209, -0.180]   0.800 / 0.757 / 0.744
+  background reliance shown (pre-registered rule): True
+
+vit_small_patch14_dinov2_comp0.5_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.995 [0.993, 0.997]                                    0.980 / 0.995 / 0.995
+  black     0.961 [0.953, 0.967]          -0.035 [-0.041, -0.028]   0.936 / 0.974 / 0.976
+  color     0.988 [0.984, 0.992]          -0.007 [-0.010, -0.004]   0.970 / 0.991 / 0.992
+  clutter   0.854 [0.838, 0.868]          -0.142 [-0.156, -0.127]   0.826 / 0.858 / 0.861
+  background reliance shown (pre-registered rule): True
+
+Saved -> ./results/step9/background_swap_comp

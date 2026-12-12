@@ -1,0 +1,15 @@
+{
+  "model_name": "ViT-L-14",
+  "pretrained": "laion2b_s32b_b82k",
+  "preprocess": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))\n)",
+  "disease_templates": [
+    "a photo of a {crop} leaf with {disease}.",
+    "a close-up photo of a {crop} leaf affected by {disease}.",
+    "a photo of {disease} on a {crop} plant."
+  ],
+  "healthy_templates": [
+    "a photo of a healthy {crop} leaf.",
+    "a close-up photo of a healthy {crop} leaf.",
+    "a photo of a healthy {crop} plant."
+  ]
+}

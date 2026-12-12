@@ -1,0 +1,58 @@
+field_dev: unknown labels (AUROC field knowns vs label, mean over seeds, n >= 30)
+role                 label                                        n   base method    diff
+field_unknown_far    broccoli__downy_mildew                      51  0.789  0.658   -13.1
+field_unknown_far    bean__halo_blight                           99  0.826  0.703   -12.3
+field_unknown_far    bean__mosaic_virus                         106  0.773  0.686    -8.8
+field_unknown_far    bean__rust                                 151  0.823  0.765    -5.9
+field_unknown_far    celery__anthracnose                         42  0.834  0.827    -0.7
+field_unknown_far    tobacco__mosaic_virus                       84  0.709  0.711    +0.3
+field_unknown_far    broccoli__healthy                          266  0.857  0.924    +6.8
+field_unknown_far    rice__healthy                              248  0.839  0.925    +8.5
+field_unknown_far    cauliflower__healthy                       190  0.817  0.919   +10.3
+field_unknown_far    rice__blast                                139  0.520  0.626   +10.6
+field_unknown_far    plum__healthy                              318  0.711  0.834   +12.3
+field_unknown_far    rice__sheath_blight                        219  0.708  0.842   +13.4
+field_unknown_far    coffee__healthy                            132  0.702  0.888   +18.5
+field_unknown_far    garlic__healthy                            218  0.756  0.948   +19.3
+field_unknown_near   squash__yellow_mosaic_virus                159  0.731  0.587   -14.4
+field_unknown_near   blueberry__rust                            100  0.724  0.646    -7.9
+field_unknown_near   corn__smut                                 290  0.621  0.734   +11.3
+field_unknown_near   peach__leaf_curl                           225  0.540  0.721   +18.0
+
+field_dev: known classes (accuracy, mean over seeds)
+class                                             n   base method    diff  top confusion (method, seed 0)
+tomato__leaf_mold                                86  0.213  0.171    -4.3  tomato__late_blight
+corn__northern_leaf_blight                      105  0.740  0.702    -3.8  corn__gray_leaf_spot
+tomato__mosaic_virus                             65  0.036  0.000    -3.6  tomato__late_blight
+corn__healthy                                    47  0.787  0.759    -2.8  corn__northern_leaf_blight
+tomato__early_blight                             96  0.271  0.247    -2.4  tomato__late_blight
+potato__early_blight                             71  0.300  0.277    -2.3  potato__late_blight
+tomato__bacterial_spot                           95  0.039  0.021    -1.8  tomato__septoria_leaf_spot
+corn__gray_leaf_spot                             69  0.623  0.609    -1.4  corn__northern_leaf_blight
+potato__healthy                                  73  0.247  0.242    -0.5  bell_pepper__healthy
+tomato__septoria_leaf_spot                       77  0.532  0.528    -0.4  tomato__early_blight
+tomato__healthy                                  81  0.025  0.033    +0.8  tomato__late_blight
+grape__healthy                                   78  0.701  0.709    +0.9  grape__black_rot
+apple__healthy                                  152  0.213  0.226    +1.3  apple__scab
+bell_pepper__bacterial_spot                      53  0.365  0.390    +2.5  bell_pepper__healthy
+bell_pepper__healthy                             88  0.754  0.795    +4.2  tomato__late_blight
+cherry__powdery_mildew                           31  0.097  0.161    +6.5  apple__scab
+tomato__yellow_leaf_curl_virus                   63  0.429  0.497    +6.9  tomato__late_blight
+raspberry__healthy                               86  0.860  0.934    +7.4  strawberry__leaf_scorch
+tomato__late_blight                              99  0.707  0.785    +7.7  potato__late_blight
+grape__black_rot                                 80  0.362  0.467   +10.4  grape__isariopsis_leaf_spot
+apple__black_rot                                 47  0.135  0.241   +10.6  apple__scab
+potato__late_blight                              84  0.536  0.643   +10.7  tomato__late_blight
+citrus__huanglongbing                            69  0.797  0.937   +14.0  apple__scab
+strawberry__healthy                              86  0.461  0.647   +18.6  strawberry__leaf_scorch
+apple__scab                                     107  0.492  0.713   +22.1  apple__black_rot
+squash__powdery_mildew                          106  0.604  0.840   +23.6  cherry__powdery_mildew
+apple__cedar_apple_rust                         112  0.152  0.458   +30.7  apple__scab
+soybean__healthy                                 88  0.515  0.830   +31.4  potato__healthy
+peach__healthy                                   78  0.085  0.466   +38.0  peach__bacterial_spot
+cherry__healthy                                 100  0.093  0.530   +43.7  peach__healthy
+corn__common_rust                                97  0.045  0.711   +66.7  corn__northern_leaf_blight
+blueberry__healthy                              114  0.251  0.930   +67.8  potato__late_blight
+
+Saved -> ./results/step15/unknown_labels_field_dev.csv
+         ./results/step15/known_classes_field_dev.csv

@@ -1,0 +1,14 @@
+
+[1m=== preflight[0m
+python 3.12.9
+GPU NVIDIA GeForce RTX 3060, 11.6 GB
+free disk here: 26 GB (a run from nothing needs ~20 GB: data 7, cache 2, models 4, results + checkpoints 3)
+
+[1m=== plan: published splits, seeds [0 1 2]; remaining compute ~0h 08min (+ downloads)[0m
+  [skip] download_plantvillage (outputs already exist)
+  [skip] download_plantdoc (outputs already exist)
+  [skip] download_plantwild (outputs already exist)
+
+[1m=== verify_data   (estimate 0h 04min, started 18:58:15)[0m
+reports/data/checksums.csv.gz not found: run from the project root of a full clone
+FAILED: verify_data — full log: results/logs/verify_data.txt

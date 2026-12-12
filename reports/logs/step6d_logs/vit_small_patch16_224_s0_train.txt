@@ -1,0 +1,15 @@
+epoch  1 | train loss 0.7217 acc 0.8257 | val acc 0.9867 nll 0.0480 | 392 img/s 1.9 min  *best
+epoch  2 | train loss 0.0981 acc 0.9697 | val acc 0.9861 nll 0.0403 | 394 img/s 1.9 min  *best
+epoch  3 | train loss 0.0636 acc 0.9804 | val acc 0.9871 nll 0.0354 | 395 img/s 1.9 min  *best
+epoch  4 | train loss 0.0507 acc 0.9844 | val acc 0.9941 nll 0.0186 | 395 img/s 1.9 min  *best
+epoch  5 | train loss 0.0406 acc 0.9868 | val acc 0.9969 nll 0.0130 | 395 img/s 1.9 min  *best
+epoch  6 | train loss 0.0310 acc 0.9897 | val acc 0.9969 nll 0.0088 | 395 img/s 1.9 min  *best
+epoch  7 | train loss 0.0213 acc 0.9934 | val acc 0.9982 nll 0.0074 | 394 img/s 1.9 min  *best
+epoch  8 | train loss 0.0159 acc 0.9952 | val acc 0.9987 nll 0.0039 | 394 img/s 1.9 min  *best
+epoch  9 | train loss 0.0151 acc 0.9950 | val acc 0.9989 nll 0.0030 | 394 img/s 1.9 min  *best
+epoch 10 | train loss 0.0106 acc 0.9967 | val acc 0.9993 nll 0.0028 | 394 img/s 1.9 min  *best
+pv_val   : n=  5410  known-label accuracy 0.9993  nll 0.0028  feat dim 384
+pv_test  : n=  5412  known-label accuracy 0.9982  nll 0.0094  feat dim 384
+field_dev: n=  5738  known-label accuracy 0.2014  nll 3.9911  feat dim 384
+best epoch 10 (val nll 0.0028, val acc 0.9993)
+Saved -> ./results/step6/runs/vit_small_patch16_224_s0

@@ -1,0 +1,21 @@
+scores computed in 5 s
+
+run resnet50_frozen_s0   n = {'pv_test': 5412, 'field_known': 2701, 'field_near': 774, 'field_far': 2263}
+closed-set accuracy: pv_test 0.9425   field known 0.1959   (macro-F1 0.9219 / 0.1952)
+
+score        | AUROC lab→near  lab→far | field→near field→far | FPR95 f→near  f→far | OSCR lab  field | TPR@t pv_test  field
+----------------------------------------------------------------------------------------------------------------------------
+MSP          |          0.885    0.905 |      0.497     0.551 |        0.959  0.938 |    0.872  0.130 |         0.945  0.564
+MaxLogit     |          0.892    0.862 |      0.559     0.491 |        0.950  0.965 |    0.839  0.131 |         0.954  0.643
+Energy       |          0.876    0.824 |      0.576     0.474 |        0.939  0.958 |    0.807  0.127 |         0.956  0.708
+Mahalanobis  |          0.988    0.980 |      0.599     0.607 |        0.920  0.849 |    0.926  0.125 |         0.945  0.150
+KNN(k=50)    |          0.997    0.997 |      0.605     0.625 |        0.956  0.916 |    0.940  0.135 |         0.953  0.037
+
+95% group-bootstrap CI of field AUROC:
+  MSP          near [0.472, 0.519]   far [0.535, 0.569]
+  MaxLogit     near [0.536, 0.583]   far [0.473, 0.509]
+  Energy       near [0.552, 0.599]   far [0.458, 0.493]
+  Mahalanobis  near [0.575, 0.624]   far [0.590, 0.623]
+  KNN(k=50)    near [0.582, 0.630]   far [0.608, 0.642]
+
+Saved -> ./results/step6/runs/resnet50_frozen_s0/eval_dev.json

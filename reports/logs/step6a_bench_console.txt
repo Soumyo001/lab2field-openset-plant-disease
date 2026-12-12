@@ -1,0 +1,7 @@
+plantvillage  train original   1660.4 img/s
+plantvillage  train cache      2309.3 img/s
+plantvillage  eval  original   2799.0 img/s
+plantvillage  eval  cache      2824.4 img/s
+field         eval  original    720.9 img/s
+field         eval  cache      1598.5 img/s
+Saved -> ./results/step6/loader_bench.json

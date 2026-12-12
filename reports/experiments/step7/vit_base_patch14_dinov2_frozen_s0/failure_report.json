@@ -1,0 +1,670 @@
+{
+  "run": "vit_base_patch14_dinov2_frozen_s0",
+  "score": "Energy",
+  "n": {
+    "field_known": 2701,
+    "near": 774,
+    "far": 2263
+  },
+  "stock_domains_matched": {
+    "www.shutterstock.com": 74,
+    "www.dreamstime.com": 60,
+    "www.freepik.com": 60,
+    "www.istockphoto.com": 55,
+    "www.alamy.com": 31,
+    "www.vecteezy.com": 14,
+    "stock.adobe.com": 12,
+    "www.sciencephoto.com": 7,
+    "pixabay.com": 5,
+    "www.123rf.com": 5,
+    "depositphotos.com": 5,
+    "cn.depositphotos.com": 2,
+    "www.gettyimages.com.au": 1,
+    "www.bigstockphoto.com": 1,
+    "unsplash.com": 1
+  },
+  "closed_set": {
+    "accuracy": {
+      "value": 0.3943,
+      "ci": [
+        0.3738,
+        0.4157
+      ]
+    },
+    "crop_accuracy": {
+      "value": 0.7079,
+      "ci": [
+        0.6879,
+        0.7282
+      ]
+    },
+    "errors_with_right_crop_share": 0.5177,
+    "pred_entropy_normalised": 0.9054,
+    "true_entropy_normalised": 0.9469,
+    "top_predicted_classes": [
+      [
+        "tomato__late_blight",
+        393,
+        0.146
+      ],
+      [
+        "corn__northern_leaf_blight",
+        187,
+        0.069
+      ],
+      [
+        "potato__late_blight",
+        162,
+        0.06
+      ],
+      [
+        "tomato__septoria_leaf_spot",
+        143,
+        0.053
+      ],
+      [
+        "bell_pepper__healthy",
+        125,
+        0.046
+      ],
+      [
+        "tomato__early_blight",
+        122,
+        0.045
+      ],
+      [
+        "apple__scab",
+        109,
+        0.04
+      ],
+      [
+        "tomato__leaf_mold",
+        103,
+        0.038
+      ]
+    ],
+    "top_confusions": [
+      [
+        "corn__common_rust -> corn__northern_leaf_blight",
+        65
+      ],
+      [
+        "blueberry__healthy -> potato__late_blight",
+        52
+      ],
+      [
+        "tomato__leaf_mold -> tomato__late_blight",
+        51
+      ],
+      [
+        "strawberry__healthy -> strawberry__leaf_scorch",
+        38
+      ],
+      [
+        "tomato__healthy -> tomato__late_blight",
+        37
+      ],
+      [
+        "peach__healthy -> peach__bacterial_spot",
+        36
+      ],
+      [
+        "tomato__bacterial_spot -> tomato__septoria_leaf_spot",
+        33
+      ],
+      [
+        "tomato__early_blight -> tomato__late_blight",
+        26
+      ],
+      [
+        "potato__early_blight -> potato__late_blight",
+        26
+      ],
+      [
+        "tomato__bacterial_spot -> tomato__late_blight",
+        25
+      ],
+      [
+        "corn__gray_leaf_spot -> corn__northern_leaf_blight",
+        24
+      ],
+      [
+        "potato__late_blight -> tomato__late_blight",
+        24
+      ],
+      [
+        "tomato__mosaic_virus -> tomato__late_blight",
+        21
+      ],
+      [
+        "tomato__healthy -> tomato__leaf_mold",
+        19
+      ],
+      [
+        "bell_pepper__bacterial_spot -> bell_pepper__healthy",
+        19
+      ]
+    ],
+    "per_class_accuracy": [
+      [
+        "tomato__healthy",
+        0.025,
+        81
+      ],
+      [
+        "tomato__mosaic_virus",
+        0.031,
+        65
+      ],
+      [
+        "tomato__bacterial_spot",
+        0.042,
+        95
+      ],
+      [
+        "peach__healthy",
+        0.09,
+        78
+      ],
+      [
+        "cherry__healthy",
+        0.1,
+        100
+      ],
+      [
+        "apple__black_rot",
+        0.128,
+        47
+      ],
+      [
+        "cherry__powdery_mildew",
+        0.129,
+        31
+      ],
+      [
+        "corn__common_rust",
+        0.134,
+        97
+      ],
+      [
+        "blueberry__healthy",
+        0.184,
+        114
+      ],
+      [
+        "tomato__leaf_mold",
+        0.198,
+        86
+      ],
+      [
+        "potato__healthy",
+        0.205,
+        73
+      ],
+      [
+        "apple__cedar_apple_rust",
+        0.205,
+        112
+      ],
+      [
+        "apple__healthy",
+        0.27,
+        152
+      ],
+      [
+        "potato__early_blight",
+        0.296,
+        71
+      ],
+      [
+        "tomato__early_blight",
+        0.344,
+        96
+      ],
+      [
+        "grape__black_rot",
+        0.375,
+        80
+      ],
+      [
+        "bell_pepper__bacterial_spot",
+        0.377,
+        53
+      ],
+      [
+        "tomato__yellow_leaf_curl_virus",
+        0.397,
+        63
+      ],
+      [
+        "strawberry__healthy",
+        0.442,
+        86
+      ],
+      [
+        "apple__scab",
+        0.449,
+        107
+      ],
+      [
+        "tomato__septoria_leaf_spot",
+        0.455,
+        77
+      ],
+      [
+        "soybean__healthy",
+        0.5,
+        88
+      ],
+      [
+        "potato__late_blight",
+        0.571,
+        84
+      ],
+      [
+        "squash__powdery_mildew",
+        0.585,
+        106
+      ],
+      [
+        "corn__gray_leaf_spot",
+        0.609,
+        69
+      ],
+      [
+        "grape__healthy",
+        0.692,
+        78
+      ],
+      [
+        "tomato__late_blight",
+        0.707,
+        99
+      ],
+      [
+        "corn__northern_leaf_blight",
+        0.762,
+        105
+      ],
+      [
+        "citrus__huanglongbing",
+        0.783,
+        69
+      ],
+      [
+        "bell_pepper__healthy",
+        0.784,
+        88
+      ],
+      [
+        "corn__healthy",
+        0.787,
+        47
+      ],
+      [
+        "raspberry__healthy",
+        0.837,
+        86
+      ]
+    ]
+  },
+  "known_subgroups": {
+    "dataset=plantdoc": {
+      "n": 706,
+      "accuracy": {
+        "value": 0.449,
+        "ci": [
+          0.4113,
+          0.4859
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.8367,
+        "ci": [
+          0.8174,
+          0.8546
+        ]
+      }
+    },
+    "dataset=plantwild": {
+      "n": 1995,
+      "accuracy": {
+        "value": 0.3749,
+        "ci": [
+          0.3537,
+          0.3977
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7118,
+        "ci": [
+          0.6934,
+          0.7297
+        ]
+      }
+    },
+    "plantwild stock-photo site": {
+      "n": 163,
+      "accuracy": {
+        "value": 0.5092,
+        "ci": [
+          0.4276,
+          0.5864
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7798,
+        "ci": [
+          0.7344,
+          0.8201
+        ]
+      }
+    },
+    "plantwild other site": {
+      "n": 1832,
+      "accuracy": {
+        "value": 0.363,
+        "ci": [
+          0.3413,
+          0.3872
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7057,
+        "ci": [
+          0.6875,
+          0.7239
+        ]
+      }
+    },
+    "shorter side < 256": {
+      "n": 259,
+      "accuracy": {
+        "value": 0.417,
+        "ci": [
+          0.3541,
+          0.4788
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7681,
+        "ci": [
+          0.7315,
+          0.8025
+        ]
+      }
+    },
+    "shorter side >= 256": {
+      "n": 2442,
+      "accuracy": {
+        "value": 0.3919,
+        "ci": [
+          0.3719,
+          0.4136
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7419,
+        "ci": [
+          0.7258,
+          0.7578
+        ]
+      }
+    },
+    "match=exact": {
+      "n": 2372,
+      "accuracy": {
+        "value": 0.4094,
+        "ci": [
+          0.3886,
+          0.4309
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7357,
+        "ci": [
+          0.7192,
+          0.7512
+        ]
+      }
+    },
+    "match=approx": {
+      "n": 329,
+      "accuracy": {
+        "value": 0.2857,
+        "ci": [
+          0.2356,
+          0.3364
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.8073,
+        "ci": [
+          0.7725,
+          0.8389
+        ]
+      }
+    },
+    "healthy": {
+      "n": 1071,
+      "accuracy": {
+        "value": 0.3828,
+        "ci": [
+          0.3505,
+          0.4143
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.6776,
+        "ci": [
+          0.6524,
+          0.7026
+        ]
+      }
+    },
+    "diseased": {
+      "n": 1630,
+      "accuracy": {
+        "value": 0.4018,
+        "ci": [
+          0.3769,
+          0.4266
+        ]
+      },
+      "auroc_vs_all_unknown": {
+        "value": 0.7883,
+        "ci": [
+          0.773,
+          0.8036
+        ]
+      }
+    }
+  },
+  "unknown_subgroups": {
+    "near": {
+      "n": 774,
+      "auroc_all_known_vs_this": {
+        "value": 0.6795,
+        "ci": [
+          0.6582,
+          0.7021
+        ]
+      }
+    },
+    "far": {
+      "n": 2263,
+      "auroc_all_known_vs_this": {
+        "value": 0.7666,
+        "ci": [
+          0.752,
+          0.782
+        ]
+      }
+    },
+    "far healthy": {
+      "n": 1372,
+      "auroc_all_known_vs_this": {
+        "value": 0.783,
+        "ci": [
+          0.7661,
+          0.7986
+        ]
+      }
+    },
+    "far diseased": {
+      "n": 891,
+      "auroc_all_known_vs_this": {
+        "value": 0.7414,
+        "ci": [
+          0.7215,
+          0.7599
+        ]
+      }
+    },
+    "stock-photo site": {
+      "n": 170,
+      "auroc_all_known_vs_this": {
+        "value": 0.7134,
+        "ci": [
+          0.6788,
+          0.7456
+        ]
+      }
+    },
+    "other site": {
+      "n": 2867,
+      "auroc_all_known_vs_this": {
+        "value": 0.7462,
+        "ci": [
+          0.7301,
+          0.7617
+        ]
+      }
+    }
+  },
+  "near_unknown_predicted_into_own_crop_share": 0.4716,
+  "per_unknown_label_auroc": [
+    [
+      "rice__blast",
+      0.528,
+      139,
+      "far"
+    ],
+    [
+      "peach__leaf_curl",
+      0.557,
+      225,
+      "near"
+    ],
+    [
+      "plum__healthy",
+      0.687,
+      318,
+      "far"
+    ],
+    [
+      "rice__sheath_blight",
+      0.714,
+      219,
+      "far"
+    ],
+    [
+      "blueberry__rust",
+      0.722,
+      100,
+      "near"
+    ],
+    [
+      "coffee__healthy",
+      0.723,
+      132,
+      "far"
+    ],
+    [
+      "corn__smut",
+      0.725,
+      290,
+      "near"
+    ],
+    [
+      "tobacco__mosaic_virus",
+      0.735,
+      84,
+      "far"
+    ],
+    [
+      "garlic__healthy",
+      0.74,
+      218,
+      "far"
+    ],
+    [
+      "squash__yellow_mosaic_virus",
+      0.744,
+      159,
+      "near"
+    ],
+    [
+      "bean__mosaic_virus",
+      0.788,
+      106,
+      "far"
+    ],
+    [
+      "broccoli__downy_mildew",
+      0.792,
+      51,
+      "far"
+    ],
+    [
+      "rice__healthy",
+      0.821,
+      248,
+      "far"
+    ],
+    [
+      "celery__anthracnose",
+      0.825,
+      42,
+      "far"
+    ],
+    [
+      "bean__halo_blight",
+      0.842,
+      99,
+      "far"
+    ],
+    [
+      "bean__rust",
+      0.842,
+      151,
+      "far"
+    ],
+    [
+      "cauliflower__healthy",
+      0.862,
+      190,
+      "far"
+    ],
+    [
+      "broccoli__healthy",
+      0.871,
+      266,
+      "far"
+    ]
+  ],
+  "unknown_crops_not_in_K": [
+    "bean",
+    "broccoli",
+    "cauliflower",
+    "celery",
+    "coffee",
+    "garlic",
+    "plum",
+    "rice",
+    "tobacco"
+  ],
+  "auroc_correct_vs_wrong_known": 0.7009,
+  "auroc_wrong_known_vs_unknown": 0.6769,
+  "auroc_correct_known_vs_unknown": 0.8481
+}

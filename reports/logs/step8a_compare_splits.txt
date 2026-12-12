@@ -1,0 +1,13 @@
+images: 73296
+field images whose split changed: 0  (must be 0)
+PlantVillage old -> new split:
+   pv_test   -> pv_test      550
+   pv_test   -> pv_train    4327
+   pv_test   -> pv_val       533
+   pv_train  -> pv_test     4334
+   pv_train  -> pv_train   34597
+   pv_train  -> pv_val      4345
+   pv_val    -> pv_test      528
+   pv_val    -> pv_train    4350
+   pv_val    -> pv_val       532
+OK: field splits identical

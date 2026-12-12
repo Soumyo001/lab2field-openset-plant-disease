@@ -1,0 +1,5 @@
+split        acc A   acc B  acc ens   agree(A,B)
+pv_val      0.3595  0.9887   0.9834   agree(A,B) 0.358
+pv_test     0.3452  0.9897   0.9836   agree(A,B) 0.345
+field_dev   0.4502  0.3917   0.5328   agree(A,B) 0.207
+Saved -> ./results/step12/ens/bio_zs+dino_lp_s2

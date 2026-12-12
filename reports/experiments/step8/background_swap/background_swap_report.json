@@ -1,0 +1,276 @@
+{
+  "n_kept": 1991,
+  "excluded": {
+    "misaligned": 3158,
+    "leaf_too_small": 2,
+    "leaf_too_large": 142,
+    "size_mismatch": 0
+  },
+  "n_backgrounds": 2263,
+  "runs": {
+    "vit_base_patch14_dinov2_frozen_s0": {
+      "original": {
+        "acc": [
+          0.9884,
+          0.9815,
+          0.994
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9718,
+          "MaxLogit": 0.9755,
+          "Energy": 0.9735
+        }
+      },
+      "black": {
+        "acc": [
+          0.9337,
+          0.9182,
+          0.9464
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9411,
+          "MaxLogit": 0.9493,
+          "Energy": 0.9458
+        },
+        "acc_change_vs_original": [
+          -0.0547,
+          -0.0679,
+          -0.0428
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9573,
+          0.9453,
+          0.968
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9425,
+          "MaxLogit": 0.9511,
+          "Energy": 0.9477
+        },
+        "acc_change_vs_original": [
+          -0.0311,
+          -0.0413,
+          -0.0218
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.7599,
+          0.7382,
+          0.7814
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.7909,
+          "MaxLogit": 0.7534,
+          "Energy": 0.74
+        },
+        "acc_change_vs_original": [
+          -0.2285,
+          -0.2499,
+          -0.2083
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "vit_small_patch14_dinov2_frozen_s0": {
+      "original": {
+        "acc": [
+          0.9819,
+          0.9733,
+          0.989
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9437,
+          "MaxLogit": 0.899,
+          "Energy": 0.8888
+        }
+      },
+      "black": {
+        "acc": [
+          0.896,
+          0.8759,
+          0.9136
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.8803,
+          "MaxLogit": 0.8206,
+          "Energy": 0.807
+        },
+        "acc_change_vs_original": [
+          -0.0859,
+          -0.1032,
+          -0.0705
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9362,
+          0.9206,
+          0.9496
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.8878,
+          "MaxLogit": 0.8355,
+          "Energy": 0.8236
+        },
+        "acc_change_vs_original": [
+          -0.0457,
+          -0.0581,
+          -0.0339
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.7002,
+          0.677,
+          0.7228
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.6922,
+          "MaxLogit": 0.5943,
+          "Energy": 0.5766
+        },
+        "acc_change_vs_original": [
+          -0.2818,
+          -0.305,
+          -0.2596
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "vit_small_patch14_dinov2_s0": {
+      "original": {
+        "acc": [
+          0.9975,
+          0.9945,
+          1.0
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.988,
+          "MaxLogit": 0.9967,
+          "Energy": 0.9969
+        }
+      },
+      "black": {
+        "acc": [
+          0.6414,
+          0.6041,
+          0.6769
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.6994,
+          "MaxLogit": 0.7788,
+          "Energy": 0.7867
+        },
+        "acc_change_vs_original": [
+          -0.3561,
+          -0.3921,
+          -0.3202
+        ]
+      },
+      "color": {
+        "acc": [
+          0.5118,
+          0.4827,
+          0.5381
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.5755,
+          "MaxLogit": 0.5763,
+          "Energy": 0.5733
+        },
+        "acc_change_vs_original": [
+          -0.4857,
+          -0.5143,
+          -0.4599
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.452,
+          0.4176,
+          0.4878
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.5763,
+          "MaxLogit": 0.5876,
+          "Energy": 0.5861
+        },
+        "acc_change_vs_original": [
+          -0.5455,
+          -0.5807,
+          -0.5087
+        ]
+      },
+      "background_reliance_shown": true
+    },
+    "resnet50_s0": {
+      "original": {
+        "acc": [
+          0.9874,
+          0.9815,
+          0.9928
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9863,
+          "MaxLogit": 0.9929,
+          "Energy": 0.993
+        }
+      },
+      "black": {
+        "acc": [
+          0.891,
+          0.862,
+          0.9132
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9328,
+          "MaxLogit": 0.9335,
+          "Energy": 0.9263
+        },
+        "acc_change_vs_original": [
+          -0.0964,
+          -0.1222,
+          -0.0749
+        ]
+      },
+      "color": {
+        "acc": [
+          0.9307,
+          0.9144,
+          0.9444
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.9259,
+          "MaxLogit": 0.9055,
+          "Energy": 0.8942
+        },
+        "acc_change_vs_original": [
+          -0.0568,
+          -0.0706,
+          -0.0447
+        ]
+      },
+      "clutter": {
+        "acc": [
+          0.8724,
+          0.8516,
+          0.8917
+        ],
+        "auroc_vs_field_unknown": {
+          "MSP": 0.8687,
+          "MaxLogit": 0.8459,
+          "Energy": 0.8264
+        },
+        "acc_change_vs_original": [
+          -0.115,
+          -0.1337,
+          -0.096
+        ]
+      },
+      "background_reliance_shown": true
+    }
+  }
+}

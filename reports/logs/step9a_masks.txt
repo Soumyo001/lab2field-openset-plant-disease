@@ -1,0 +1,4 @@
+pv_train: {'pairs': 42317, 'kept': 41111, 'seconds': 257.6, 'excluded': {'leaf_too_large': 1096, 'shifted': 95, 'leaf_too_small': 15}, 'classes_kept_below_80pct': {'corn__healthy': '5/927'}}
+pv_val: {'pairs': 5290, 'kept': 5145, 'seconds': 47.4, 'excluded': {'leaf_too_large': 125, 'leaf_too_small': 2, 'shifted': 18}, 'classes_kept_below_80pct': {'corn__healthy': '1/116'}}
+pv_test: {'pairs': 5293, 'kept': 5141, 'seconds': 15.1, 'excluded': {'leaf_too_large': 142, 'shifted': 8, 'leaf_too_small': 2}, 'classes_kept_below_80pct': {'corn__healthy': '0/116'}}
+Saved -> ./results/step9

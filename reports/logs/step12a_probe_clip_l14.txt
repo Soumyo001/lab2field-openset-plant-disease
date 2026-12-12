@@ -1,0 +1,8 @@
+zero-shot  : pv_train 0.2837  pv_val 0.2874  pv_test 0.2938  field_dev 0.4917
+  L2 1e-06: pv_val acc 0.9850 nll 0.0586
+  L2 1e-05: pv_val acc 0.9843 nll 0.0462
+  L2 0.0001: pv_val acc 0.9843 nll 0.0429
+  L2 0.001: pv_val acc 0.9837 nll 0.0635
+  L2 0.01: pv_val acc 0.9730 nll 0.1507
+feature LP (L2 0.0001): pv_train 0.9998  pv_val 0.9843  pv_test 0.9906  field_dev 0.2536
+Saved -> ./results/step12/heads

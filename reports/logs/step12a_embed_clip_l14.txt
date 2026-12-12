@@ -1,0 +1,7 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+text: 38 classes x 768 dims, logit scale 100.0; e.g. 'a photo of a apple leaf with black rot.'
+pv_train   n= 43274  dim 768  zero-shot acc (knowns) 0.2837
+pv_val     n=  5410  dim 768  zero-shot acc (knowns) 0.2874
+pv_test    n=  5412  dim 768  zero-shot acc (knowns) 0.2938
+field_dev  n=  5738  dim 768  zero-shot acc (knowns) 0.4917
+Saved -> ./results/step12/emb/clip_l14

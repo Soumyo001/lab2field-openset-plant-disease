@@ -1,0 +1,2 @@
+plantwild rows: 18542 | without split: 0 | without url: 0
+Saved -> ./results/step4/manifest_meta.csv

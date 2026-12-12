@@ -1,0 +1,35 @@
+run vit_base_patch14_dinov2_frozen_s0 | score Energy | n {'field_known': 2701, 'near': 774, 'far': 2263}
+
+[1] field-known accuracy 0.394 [0.3738, 0.4157]   crop accuracy 0.708 [0.6879, 0.7282]   errors with the right crop: 0.518
+    predicted-class entropy 0.905 (true 0.947)   top predicted: tomato__late_blight 0.15, corn__northern_leaf_blight 0.07, potato__late_blight 0.06, tomato__septoria_leaf_spot 0.05, bell_pepper__healthy 0.05
+    top confusions: corn__common_rust -> corn__northern_leaf_blight (65); blueberry__healthy -> potato__late_blight (52); tomato__leaf_mold -> tomato__late_blight (51); strawberry__healthy -> strawberry__leaf_scorch (38); tomato__healthy -> tomato__late_blight (37); peach__healthy -> peach__bacterial_spot (36)
+    worst classes: tomato__healthy 0.03 (n=81), tomato__mosaic_virus 0.03 (n=65), tomato__bacterial_spot 0.04 (n=95), peach__healthy 0.09 (n=78), cherry__healthy 0.10 (n=100)
+    best classes:  corn__northern_leaf_blight 0.76 (n=105), citrus__huanglongbing 0.78 (n=69), bell_pepper__healthy 0.78 (n=88), corn__healthy 0.79 (n=47), raspberry__healthy 0.84 (n=86)
+
+[2] known subgroups:     n       accuracy [95% CI]      AUROC vs all unknown
+    dataset=plantdoc               706  0.449 [0.4113, 0.4859]  0.837 [0.8174, 0.8546]
+    dataset=plantwild             1995  0.375 [0.3537, 0.3977]  0.712 [0.6934, 0.7297]
+    plantwild stock-photo site     163  0.509 [0.4276, 0.5864]  0.780 [0.7344, 0.8201]
+    plantwild other site          1832  0.363 [0.3413, 0.3872]  0.706 [0.6875, 0.7239]
+    shorter side < 256             259  0.417 [0.3541, 0.4788]  0.768 [0.7315, 0.8025]
+    shorter side >= 256           2442  0.392 [0.3719, 0.4136]  0.742 [0.7258, 0.7578]
+    match=exact                   2372  0.409 [0.3886, 0.4309]  0.736 [0.7192, 0.7512]
+    match=approx                   329  0.286 [0.2356, 0.3364]  0.807 [0.7725, 0.8389]
+    healthy                       1071  0.383 [0.3505, 0.4143]  0.678 [0.6524, 0.7026]
+    diseased                      1630  0.402 [0.3769, 0.4266]  0.788 [0.773, 0.8036]
+
+[3] unknown subgroups (AUROC all field knowns vs this subgroup):
+    near                           774  0.679 [0.6582, 0.7021]
+    far                           2263  0.767 [0.752, 0.782]
+    far healthy                   1372  0.783 [0.7661, 0.7986]
+    far diseased                   891  0.741 [0.7215, 0.7599]
+    stock-photo site               170  0.713 [0.6788, 0.7456]
+    other site                    2867  0.746 [0.7301, 0.7617]
+    near-unknowns predicted into their own crop: 0.472
+    hardest unknown labels: rice__blast 0.53, peach__leaf_curl 0.56, plum__healthy 0.69, rice__sheath_blight 0.71, blueberry__rust 0.72, coffee__healthy 0.72
+
+[4] AUROC correct-known vs wrong-known 0.701 | wrong-known vs unknown 0.677 | correct-known vs unknown 0.848
+
+    stock domains matched: {'www.shutterstock.com': 74, 'www.dreamstime.com': 60, 'www.freepik.com': 60, 'www.istockphoto.com': 55, 'www.alamy.com': 31, 'www.vecteezy.com': 14, 'stock.adobe.com': 12, 'www.sciencephoto.com': 7, 'pixabay.com': 5, 'www.123rf.com': 5, 'depositphotos.com': 5, 'cn.depositphotos.com': 2, 'www.gettyimages.com.au': 1, 'www.bigstockphoto.com': 1, 'unsplash.com': 1}
+
+Saved -> ./results/step7/vit_base_patch14_dinov2_frozen_s0

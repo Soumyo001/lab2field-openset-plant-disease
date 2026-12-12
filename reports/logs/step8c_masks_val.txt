@@ -1,0 +1,15 @@
+split: pv_val
+n: 600
+geometry_ok (shift<=1px, leaf 5-95%): 583
+edge_score_quantiles_5_10_25_50_75: [0.411, 0.483, 0.634, 0.771, 0.886]
+kept_if_edge_score_at_least: {'0.5': 520, '0.6': 462, '0.7': 373, '0.8': 261}
+lowest per-class median edge_score [n, median]:
+   tomato__healthy                               [16, 0.53]
+   tomato__yellow_leaf_curl_virus                [67, 0.58]
+   tomato__mosaic_virus                          [3, 0.59]
+   blueberry__healthy                            [13, 0.61]
+   potato__healthy                               [4, 0.63]
+   grape__black_rot                              [10, 0.64]
+   citrus__huanglongbing                         [51, 0.65]
+   strawberry__healthy                           [7, 0.68]
+Saved -> ./results/step8/masks

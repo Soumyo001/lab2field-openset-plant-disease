@@ -1,0 +1,64 @@
+field_dev: known 2701, near 774, far 2263  (role values: ['field_known', 'field_unknown_far', 'field_unknown_near'])
+
+A = vit_small_patch14_dinov2_s0
+B = vit_small_patch14_dinov2_lpft_s0
+
+field_dev metric             A       B   B − A  [95% CI, paired group bootstrap]
+field_acc               0.1174  0.3006   +0.1833 [+0.1648, +0.2011]  *
+crop_acc                0.2599  0.5331   +0.2732 [+0.2515, +0.2945]  *
+auroc_near_MaxLogit     0.4564  0.6415   +0.1852 [+0.1557, +0.2145]  *
+auroc_far_MaxLogit      0.5607  0.6252   +0.0645 [+0.0424, +0.0861]  *
+auroc_near_Energy       0.4561  0.6458   +0.1897 [+0.1607, +0.2193]  *
+auroc_far_Energy        0.5628  0.6270   +0.0642 [+0.0421, +0.0857]  *
+(* = CI excludes 0)
+
+pv_val per-class accuracy, classes that changed by >= 1 pt (sorted):
+  tomato__target_spot                      n= 140  0.986 -> 1.000  (+0.014)
+  tomato__leaf_mold                        n=  96  0.979 -> 1.000  (+0.021)
+  potato__healthy                          n=  16  0.938 -> 1.000  (+0.062)
+  watch: tomato__late_blight               n= 190  1.000 -> 1.000  (+0.000)
+  watch: tomato__early_blight              n= 100  1.000 -> 1.000  (+0.000)
+  watch: strawberry__leaf_scorch           n= 111  1.000 -> 1.000  (+0.000)
+
+field_dev per-class accuracy (classes with >= 30 images), sorted by change:
+  tomato__mosaic_virus                     n=  65  0.031 -> 0.015  (-0.015)
+  apple__black_rot                         n=  47  0.043 -> 0.043  (+0.000)
+  cherry__healthy                          n= 100  0.030 -> 0.030  (+0.000)
+  tomato__bacterial_spot                   n=  95  0.021 -> 0.021  (+0.000)
+  apple__scab                              n= 107  0.140 -> 0.150  (+0.009)
+  tomato__leaf_mold                        n=  86  0.105 -> 0.128  (+0.023)
+  tomato__healthy                          n=  81  0.086 -> 0.123  (+0.037)
+  peach__healthy                           n=  78  0.000 -> 0.038  (+0.038)
+  potato__early_blight                     n=  71  0.169 -> 0.211  (+0.042)
+  blueberry__healthy                       n= 114  0.149 -> 0.211  (+0.061)
+  cherry__powdery_mildew                   n=  31  0.097 -> 0.161  (+0.065)
+  apple__healthy                           n= 152  0.020 -> 0.092  (+0.072)
+  apple__cedar_apple_rust                  n= 112  0.009 -> 0.089  (+0.080)
+  potato__healthy                          n=  73  0.000 -> 0.096  (+0.096)
+  tomato__early_blight                     n=  96  0.198 -> 0.323  (+0.125)
+  potato__late_blight                      n=  84  0.083 -> 0.214  (+0.131)
+  tomato__late_blight                      n=  99  0.475 -> 0.616  (+0.141)
+  corn__common_rust                        n=  97  0.124 -> 0.268  (+0.144)
+  corn__gray_leaf_spot                     n=  69  0.391 -> 0.580  (+0.188)
+  soybean__healthy                         n=  88  0.023 -> 0.216  (+0.193)
+  bell_pepper__healthy                     n=  88  0.295 -> 0.534  (+0.239)
+  bell_pepper__bacterial_spot              n=  53  0.151 -> 0.396  (+0.245)
+  corn__northern_leaf_blight               n= 105  0.067 -> 0.333  (+0.267)
+  tomato__yellow_leaf_curl_virus           n=  63  0.079 -> 0.381  (+0.302)
+  tomato__septoria_leaf_spot               n=  77  0.195 -> 0.519  (+0.325)
+  citrus__huanglongbing                    n=  69  0.000 -> 0.333  (+0.333)
+  squash__powdery_mildew                   n= 106  0.123 -> 0.491  (+0.368)
+  strawberry__healthy                      n=  86  0.140 -> 0.512  (+0.372)
+  grape__healthy                           n=  78  0.128 -> 0.577  (+0.449)
+  grape__black_rot                         n=  80  0.013 -> 0.525  (+0.513)
+  raspberry__healthy                       n=  86  0.081 -> 0.721  (+0.640)
+  corn__healthy                            n=  47  0.128 -> 0.872  (+0.745)
+
+most-predicted classes on field knowns (share of predictions, A -> B):
+  tomato__late_blight                      0.165 -> 0.167
+  bell_pepper__healthy                     0.111 -> 0.074
+  strawberry__leaf_scorch                  0.265 -> 0.074
+  corn__healthy                            0.026 -> 0.051
+  tomato__early_blight                     0.055 -> 0.049
+
+Saved -> ./results/step11/pair_vit_small_patch14_dinov2_s0__vs__vit_small_patch14_dinov2_lpft_s0.json

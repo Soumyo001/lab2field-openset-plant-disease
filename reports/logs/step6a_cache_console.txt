@@ -1,0 +1,27 @@
+5000/73296  1131 img/s
+10000/73296  641 img/s
+15000/73296  653 img/s
+20000/73296  672 img/s
+25000/73296  587 img/s
+30000/73296  652 img/s
+35000/73296  716 img/s
+40000/73296  730 img/s
+45000/73296  654 img/s
+50000/73296  699 img/s
+55000/73296  603 img/s
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/PIL/TiffImagePlugin.py:982: UserWarning: Corrupt EXIF data.  Expecting to read 4 bytes but only got 2. 
+  warnings.warn(str(msg))
+60000/73296  424 img/s
+65000/73296  347 img/s
+70000/73296  303 img/s
+n_images: 73296
+elapsed_s: 256.0
+img_per_s: 286.3
+action_per_dataset: {'plantdoc': {'resized': 2171, 'copied': 164, 're-encoded': 4}, 'plantvillage': {'copied': 54095, 're-encoded': 1}, 'plantwild': {'resized': 15161, 'copied': 1695, 're-encoded': 5}}
+orig_mode_per_dataset: {'plantdoc': {'RGB': 2330, 'CMYK': 5, 'RGBA': 3, 'L': 1}, 'plantvillage': {'RGB': 54095, 'RGBA': 1}, 'plantwild': {'RGB': 16842, 'RGBA': 16, 'L': 1, 'CMYK': 1, 'P': 1}}
+exif_orientation_per_dataset: {'plantdoc': {1: 2305, 6: 21, 8: 5, 0: 5, 3: 3}, 'plantvillage': {1: 54096}, 'plantwild': {1: 16816, 0: 25, 6: 19, 3: 1}}
+orientation_swapped_by_exif: 63
+short_side_below_256_per_dataset: {'plantdoc': 163, 'plantvillage': 0, 'plantwild': 1685}
+cache_mb_per_dataset: {'plantdoc': 119.6, 'plantvillage': 808.9, 'plantwild': 839.1}
+verification: all cached files RGB, shorter side = min(256, original)
+Saved -> ./results/step6

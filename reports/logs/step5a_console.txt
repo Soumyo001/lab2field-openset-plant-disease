@@ -1,0 +1,10 @@
+~/.pyenv/versions/venv-3.12.9/lib/python3.12/site-packages/sklearn/model_selection/_split.py:1036: UserWarning: The least populated class in y has only 2 members, which is less than n_splits=10.
+  warnings.warn(
+split_x_role: {'field_dev': {'field_known': 2701, 'field_unknown_far': 2263, 'field_unknown_near': 774}, 'field_test': {'field_known': 6328, 'field_unknown_far': 5248, 'field_unknown_near': 1886}, 'pv_test': {'source_known': 5410}, 'pv_train': {'source_known': 43276}, 'pv_val': {'source_known': 5410}}
+dropped: {'group_with_plantvillage | field_known': 89, 'unknown_labels_on_both_sides | field_known': 9, 'unknown_labels_on_both_sides | field_unknown_far': 105, 'group_with_plantvillage | field_unknown_far': 17, 'unknown_labels_on_both_sides | field_unknown_near': 45, 'group_with_plantvillage | field_unknown_near': 3}
+groups_forced_by_unknown_label: 9202
+unknown_balance: {'field_unknown_near | field_dev': {'labels': 4, 'images': 774, 'healthy_image_share': 0.0}, 'field_unknown_near | field_test': {'labels': 7, 'images': 1886, 'healthy_image_share': 0.213}, 'field_unknown_far | field_dev': {'labels': 14, 'images': 2263, 'healthy_image_share': 0.606}, 'field_unknown_far | field_test': {'labels': 30, 'images': 5248, 'healthy_image_share': 0.582}}
+pv_labels_per_split: {'pv_train': 38, 'pv_val': 38, 'pv_test': 38}
+pv_min_images_per_label: {'pv_train': 122, 'pv_val': 15, 'pv_test': 15}
+leak checks: passed (split_group, dup_cluster, unknown-label disjointness)
+Saved -> ./results/step5

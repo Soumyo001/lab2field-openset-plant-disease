@@ -1,0 +1,21 @@
+scores computed in 1 s
+
+run convnext_tiny_s0   n = {'pv_test': 5412, 'field_known': 2701, 'field_near': 774, 'field_far': 2263}
+closed-set accuracy: pv_test 0.9965   field known 0.2040   (macro-F1 0.9939 / 0.2004)
+
+score        | AUROC lab→near  lab→far | field→near field→far | FPR95 f→near  f→far | OSCR lab  field | TPR@t pv_test  field
+----------------------------------------------------------------------------------------------------------------------------
+MSP          |          0.994    0.994 |      0.564     0.560 |        0.941  0.939 |    0.992  0.142 |         0.948  0.044
+MaxLogit     |          0.999    0.999 |      0.590     0.577 |        0.939  0.939 |    0.996  0.148 |         0.948  0.024
+Energy       |          0.999    0.999 |      0.594     0.578 |        0.941  0.937 |    0.996  0.148 |         0.943  0.023
+Mahalanobis  |          1.000    1.000 |      0.580     0.654 |        0.943  0.872 |    0.996  0.159 |         0.944  0.004
+KNN(k=50)    |          1.000    1.000 |      0.591     0.598 |        0.959  0.932 |    0.996  0.155 |         0.948  0.010
+
+95% group-bootstrap CI of field AUROC:
+  MSP          near [0.541, 0.587]   far [0.542, 0.575]
+  MaxLogit     near [0.567, 0.612]   far [0.559, 0.593]
+  Energy       near [0.571, 0.616]   far [0.562, 0.594]
+  Mahalanobis  near [0.557, 0.605]   far [0.639, 0.671]
+  KNN(k=50)    near [0.569, 0.613]   far [0.580, 0.615]
+
+Saved -> ./results/step6/runs/convnext_tiny_s0/eval_dev.json

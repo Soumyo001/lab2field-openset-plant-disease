@@ -1,0 +1,21 @@
+scores computed in 1 s
+
+run vit_small_patch14_dinov2_frozen_s0   n = {'pv_test': 5412, 'field_known': 2701, 'field_near': 774, 'field_far': 2263}
+closed-set accuracy: pv_test 0.9828   field known 0.3547   (macro-F1 0.9771 / 0.3478)
+
+score        | AUROC lab→near  lab→far | field→near field→far | FPR95 f→near  f→far | OSCR lab  field | TPR@t pv_test  field
+----------------------------------------------------------------------------------------------------------------------------
+MSP          |          0.921    0.934 |      0.587     0.617 |        0.926  0.893 |    0.923  0.260 |         0.950  0.528
+MaxLogit     |          0.829    0.856 |      0.622     0.678 |        0.955  0.888 |    0.841  0.274 |         0.953  0.825
+Energy       |          0.810    0.840 |      0.619     0.678 |        0.963  0.892 |    0.824  0.272 |         0.952  0.861
+Mahalanobis  |          0.998    0.998 |      0.638     0.652 |        0.970  0.947 |    0.981  0.265 |         0.954  0.014
+KNN(k=50)    |          0.999    0.999 |      0.645     0.678 |        0.974  0.955 |    0.982  0.278 |         0.954  0.050
+
+95% group-bootstrap CI of field AUROC:
+  MSP          near [0.565, 0.610]   far [0.601, 0.634]
+  MaxLogit     near [0.600, 0.643]   far [0.662, 0.693]
+  Energy       near [0.598, 0.640]   far [0.662, 0.694]
+  Mahalanobis  near [0.613, 0.663]   far [0.631, 0.671]
+  KNN(k=50)    near [0.621, 0.669]   far [0.660, 0.696]
+
+Saved -> ./results/step6/runs/vit_small_patch14_dinov2_frozen_s0/eval_dev.json

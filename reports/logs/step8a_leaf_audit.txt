@@ -1,0 +1,15 @@
+leaf-map.json: 40328 keys; examples:
+   'rutg._hl 3733' -> ['Peach___healthy:::54.0']
+   'com.g_fl 8310' -> ['Tomato___Target_Spot:::243.0']
+   'rs_early.b 7557' -> ['Potato___Early_blight:::115.0']
+n_plantvillage_rows: 54096
+leaf_id_status: {'matched_by_class': 4343, 'unique': 36629, 'not_in_map': 13124}
+n_leaf_groups: 19963
+images_per_leaf: {1: 11797, 2: 451, 3: 209, 4: 5434, 5: 86, 6: 412, 7: 283, 8: 327, 9: 295, 10: 205, 11: 99, 12: 84, 13: 38, 14: 51, 15: 48, 16: 18, 17: 19, 18: 23, 19: 14, 20: 27, 21: 15, 22: 12, 23: 7, 24: 5, 25: 1, 28: 1, 29: 1, 32: 1}
+leaf_groups_with_more_than_one_class: 0
+leaf_groups_spanning_splits: 5225
+eval_images_whose_leaf_is_in_pv_train: {'pv_val': {'n': 4201, 'of': 5410, 'share': 0.7765}, 'pv_test': {'n': 4196, 'of': 5410, 'share': 0.7756}}
+multi_image_leaves_already_inside_one_split_group: [0, 8166]
+examples_spanning: [[('dbe4f332-9189-4b76-b30c-f0c9a55e48d3___RS_HL 1841.JPG', 'pv_val'), ('e1b49d1b-165b-4f4e-8a30-735e62bc39c5___RS_HL 1839.JPG', 'pv_train'), ('2ccb9ee9-faac-4d32-9af5-29497fa2e028___RS_HL 1837.JPG', 'pv_train'), ('f5bd2732-197b-4d8e-bb50-a4966dc416f5___RS_HL 1840.JPG', 'pv_train')], [('5ea316eb-10a2-42c0-b781-40d90356ccaa___RS_HL 1935.JPG', 'pv_test'), ('c6204cb3-cd9f-4d7b-92a6-9773fe562cab___RS_HL 1939.JPG', 'pv_train'), ('5d505af8-3f73-4781-980c-a4a696a04550___RS_HL 1934.JPG', 'pv_test'), ('929107f1-4ae9-4dae-8319-ae7cf4804236___RS_HL 1932.JPG', 'pv_train')], [('f66af6c0-6fc6-4020-b1de-a73685d497c2___RS_HL 4181.JPG', 'pv_val'), ('7948ada9-eabc-4cb7-a579-b73e938eb716___RS_HL 4185.JPG', 'pv_train'), ('0f4ebc5a-d646-436a-919d-961342997cde___RS_HL 4183.JPG', 'pv_test'), ('dca8ac5c-b925-435a-a5e9-da09fa8938a1___RS_HL 4182.JPG', 'pv_train')]]
+examples_multi_class: []
+Saved -> ./results/step8/leaf_audit.json

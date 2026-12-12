@@ -1,0 +1,31 @@
+field_test: known 6328, near 1886, far 5248, groups 12124
+
+seed system            acc   macro_f1   oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+   0 baseline       0.3797     0.3623     0.3043     0.2804     0.3129     0.6033     0.6994
+   0 bio_zs         0.4447     0.4098     0.3129     0.2403     0.3390     0.5680     0.7724
+   0 clip_zs        0.4861     0.4862     0.3035     0.2142     0.3357     0.5221     0.7312
+   0 METHOD         0.5277     0.4987     0.4039     0.3310     0.4301     0.6032     0.7970
+     METHOD − baseline: acc +0.1479 [+0.1370, +0.1586]  oscr_all +0.0995 [+0.0914, +0.1080]  auroc_near -0.0000 [-0.0106, +0.0114]  auroc_far +0.0976 [+0.0890, +0.1065]
+     PV test accuracy: METHOD 0.9832   baseline 0.9880
+
+   1 baseline       0.3954     0.3699     0.3082     0.2893     0.3150     0.6074     0.6795
+   1 bio_zs         0.4447     0.4098     0.3129     0.2403     0.3390     0.5680     0.7724
+   1 clip_zs        0.4861     0.4862     0.3035     0.2142     0.3357     0.5221     0.7312
+   1 METHOD         0.5340     0.4984     0.4083     0.3375     0.4337     0.6037     0.7913
+     METHOD − baseline: acc +0.1386 [+0.1285, +0.1487]  oscr_all +0.1001 [+0.0922, +0.1081]  auroc_near -0.0037 [-0.0147, +0.0076]  auroc_far +0.1118 [+0.1026, +0.1207]
+     PV test accuracy: METHOD 0.9845   baseline 0.9895
+
+   2 baseline       0.3835     0.3664     0.3026     0.2759     0.3121     0.5989     0.6984
+   2 bio_zs         0.4447     0.4098     0.3129     0.2403     0.3390     0.5680     0.7724
+   2 clip_zs        0.4861     0.4862     0.3035     0.2142     0.3357     0.5221     0.7312
+   2 METHOD         0.5289     0.4987     0.4037     0.3284     0.4308     0.5980     0.7967
+     METHOD − baseline: acc +0.1454 [+0.1352, +0.1554]  oscr_all +0.1011 [+0.0930, +0.1097]  auroc_near -0.0009 [-0.0112, +0.0102]  auroc_far +0.0982 [+0.0891, +0.1073]
+     PV test accuracy: METHOD 0.9836   baseline 0.9897
+
+mean ± sd over seeds:
+  baseline   acc 0.3862±0.0082  macro_f1 0.3662±0.0038  oscr_all 0.3050±0.0029  auroc_near 0.6032±0.0043  auroc_far 0.6924±0.0112
+  bio_zs     acc 0.4447±0.0000  macro_f1 0.4098±0.0000  oscr_all 0.3129±0.0000  auroc_near 0.5680±0.0000  auroc_far 0.7724±0.0000
+  clip_zs    acc 0.4861±0.0000  macro_f1 0.4862±0.0000  oscr_all 0.3035±0.0000  auroc_near 0.5221±0.0000  auroc_far 0.7312±0.0000
+  METHOD     acc 0.5302±0.0033  macro_f1 0.4986±0.0002  oscr_all 0.4053±0.0026  auroc_near 0.6016±0.0032  auroc_far 0.7950±0.0032
+
+Saved -> ./results/step14/final_field_test.json

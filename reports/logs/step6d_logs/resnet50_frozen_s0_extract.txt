@@ -1,0 +1,2 @@
+pv_train : n= 43274  known-label accuracy 0.9508  nll 0.2266
+Saved -> ./results/step6/runs/resnet50_frozen_s0

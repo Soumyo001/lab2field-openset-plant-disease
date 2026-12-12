@@ -1,0 +1,8 @@
+predictions from vit_base_patch14_dinov2_frozen_s2: field-known accuracy 0.3917  (known 2701, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+dino                 0.3257     0.2902     0.3378     0.6165     0.7717
+
+paired difference vs 'dino' [95% CI]  (* = CI excludes 0)
+
+Saved -> ./results/step13/seed2_baseline.json

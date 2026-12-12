@@ -1,0 +1,23 @@
+--exact-only: dropping 329 approx-match knowns of 2701 (match values among knowns: ['approx', 'exact'])
+predictions from results/step12/ens/bio_zs+dino_lp: field-known accuracy 0.5308  (known 2372, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+bio_cos              0.4066     0.3439     0.4280     0.6402     0.7944
+dino                 0.3916     0.3510     0.4055     0.6348     0.7514
+method               0.4324     0.3747     0.4522     0.6799     0.8306
+
+paired difference vs 'bio_cos' [95% CI]  (* = CI excludes 0)
+  dino:
+    oscr_all -0.0149 [-0.0294, -0.0014]*
+    oscr_near +0.0071 [-0.0126, +0.0259]
+    oscr_far -0.0225 [-0.0368, -0.0097]*
+    auroc_near -0.0054 [-0.0355, +0.0243]
+    auroc_far -0.0430 [-0.0607, -0.0241]*
+  method:
+    oscr_all +0.0259 [+0.0209, +0.0308]*
+    oscr_near +0.0308 [+0.0232, +0.0384]*
+    oscr_far +0.0242 [+0.0197, +0.0289]*
+    auroc_near +0.0397 [+0.0287, +0.0505]*
+    auroc_far +0.0362 [+0.0299, +0.0425]*
+
+Saved -> ./results/step13/exact_method.json

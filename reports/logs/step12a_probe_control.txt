@@ -1,0 +1,7 @@
+  L2 1e-06: pv_val acc 0.9921 nll 0.0279
+  L2 1e-05: pv_val acc 0.9921 nll 0.0249
+  L2 0.0001: pv_val acc 0.9913 nll 0.0278
+  L2 0.001: pv_val acc 0.9895 nll 0.0497
+  L2 0.01: pv_val acc 0.9799 nll 0.1305
+feature LP (L2 1e-05): pv_train 1.0000  pv_val 0.9921  pv_test 0.9898  field_dev 0.3817
+Saved -> ./results/step12/heads

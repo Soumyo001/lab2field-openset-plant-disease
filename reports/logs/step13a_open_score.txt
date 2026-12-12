@@ -1,0 +1,29 @@
+predictions from results/step12/ens/bio_zs+dino_lp: field-known accuracy 0.5305  (known 2701, near 774, far 2263)
+
+score              oscr_all  oscr_near   oscr_far auroc_near  auroc_far
+ens_msp              0.4253     0.3668     0.4453     0.5747     0.7444
+bio_cos              0.4138     0.3540     0.4343     0.6549     0.8044
+dino_maxlogit        0.3978     0.3592     0.4110     0.6490     0.7611
+z_bio_dino           0.4378     0.3835     0.4563     0.6949     0.8383
+
+paired difference vs 'ens_msp' [95% CI]  (* = CI excludes 0)
+  bio_cos:
+    oscr_all -0.0115 [-0.0218, -0.0011]*
+    oscr_near -0.0128 [-0.0301, +0.0046]
+    oscr_far -0.0110 [-0.0210, -0.0009]*
+    auroc_near +0.0801 [+0.0509, +0.1097]*
+    auroc_far +0.0600 [+0.0430, +0.0783]*
+  dino_maxlogit:
+    oscr_all -0.0276 [-0.0392, -0.0168]*
+    oscr_near -0.0076 [-0.0241, +0.0079]
+    oscr_far -0.0344 [-0.0458, -0.0236]*
+    auroc_near +0.0743 [+0.0484, +0.0992]*
+    auroc_far +0.0167 [+0.0008, +0.0321]*
+  z_bio_dino:
+    oscr_all +0.0124 [+0.0036, +0.0216]*
+    oscr_near +0.0167 [+0.0020, +0.0321]*
+    oscr_far +0.0110 [+0.0025, +0.0196]*
+    auroc_near +0.1201 [+0.0940, +0.1468]*
+    auroc_far +0.0939 [+0.0787, +0.1098]*
+
+Saved -> ./results/step13/open_score_method.json

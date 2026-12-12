@@ -1,0 +1,2 @@
+field_test: n= 13462  known-label accuracy 0.3954  nll 3.0447
+Saved -> ./results/step6/runs/vit_base_patch14_dinov2_frozen_s1

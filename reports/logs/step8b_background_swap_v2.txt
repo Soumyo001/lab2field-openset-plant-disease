@@ -1,0 +1,36 @@
+pv_test pairs 5293 -> kept 5141; excluded {'shifted': 8, 'leaf_too_small': 2, 'leaf_too_large': 142, 'size_mismatch': 0}; leaf share median 0.45; backgrounds 2263
+lowest per-class keep rates: corn__healthy 0/116, corn__northern_leaf_blight 90/98, strawberry__leaf_scorch 104/111, squash__powdery_mildew 176/183, bell_pepper__healthy 147/149
+
+vit_base_patch14_dinov2_frozen_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.988 [0.983, 0.992]                                    0.965 / 0.961 / 0.958
+  black     0.938 [0.928, 0.947]          -0.049 [-0.059, -0.042]   0.921 / 0.923 / 0.917
+  color     0.947 [0.937, 0.955]          -0.041 [-0.049, -0.034]   0.916 / 0.917 / 0.912
+  clutter   0.750 [0.734, 0.766]          -0.238 [-0.254, -0.223]   0.775 / 0.724 / 0.709
+  background reliance shown (pre-registered rule): True
+
+vit_small_patch14_dinov2_frozen_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.982 [0.977, 0.986]                                    0.928 / 0.841 / 0.824
+  black     0.881 [0.867, 0.895]          -0.101 [-0.113, -0.089]   0.834 / 0.736 / 0.717
+  color     0.928 [0.918, 0.938]          -0.053 [-0.063, -0.045]   0.851 / 0.756 / 0.738
+  clutter   0.692 [0.676, 0.709]          -0.290 [-0.306, -0.273]   0.681 / 0.545 / 0.523
+  background reliance shown (pre-registered rule): True
+
+vit_small_patch14_dinov2_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.998 [0.996, 0.999]                                    0.988 / 0.997 / 0.997
+  black     0.646 [0.621, 0.670]          -0.352 [-0.376, -0.328]   0.686 / 0.763 / 0.774
+  color     0.491 [0.471, 0.510]          -0.507 [-0.527, -0.487]   0.552 / 0.549 / 0.545
+  clutter   0.440 [0.416, 0.463]          -0.558 [-0.581, -0.535]   0.572 / 0.586 / 0.587
+  background reliance shown (pre-registered rule): True
+
+resnet50_s0
+  condition        accuracy [95% CI]      change vs original [95% CI]   AUROC vs field unknowns (MSP / MaxLogit / Energy)
+  original  0.989 [0.984, 0.992]                                    0.985 / 0.992 / 0.992
+  black     0.878 [0.862, 0.894]          -0.111 [-0.127, -0.095]   0.922 / 0.933 / 0.928
+  color     0.911 [0.900, 0.922]          -0.077 [-0.087, -0.068]   0.904 / 0.885 / 0.873
+  clutter   0.849 [0.834, 0.864]          -0.139 [-0.153, -0.126]   0.853 / 0.832 / 0.811
+  background reliance shown (pre-registered rule): True
+
+Saved -> ./results/step8/background_swap_v2

@@ -1,0 +1,64 @@
+field_dev: known 2701, near 774, far 2263  (role values: ['field_known', 'field_unknown_far', 'field_unknown_near'])
+
+A = vit_small_patch14_dinov2_s0
+B = vit_small_patch14_dinov2_comp0.5_s0
+
+field_dev metric             A       B   B − A  [95% CI, paired group bootstrap]
+field_acc               0.1174  0.1355   +0.0181 [+0.0056, +0.0295]  *
+crop_acc                0.2599  0.3110   +0.0511 [+0.0348, +0.0674]  *
+auroc_near_MaxLogit     0.4564  0.4952   +0.0389 [+0.0180, +0.0605]  *
+auroc_far_MaxLogit      0.5607  0.5512   -0.0094 [-0.0265, +0.0069]
+auroc_near_Energy       0.4561  0.4966   +0.0406 [+0.0195, +0.0619]  *
+auroc_far_Energy        0.5628  0.5538   -0.0090 [-0.0259, +0.0072]
+(* = CI excludes 0)
+
+pv_val per-class accuracy, classes that changed by >= 1 pt (sorted):
+  corn__gray_leaf_spot                     n=  52  0.962 -> 0.942  (-0.019)
+  corn__northern_leaf_blight               n=  99  1.000 -> 0.990  (-0.010)
+  tomato__leaf_mold                        n=  96  0.979 -> 0.990  (+0.010)
+  watch: tomato__late_blight               n= 190  1.000 -> 0.995  (-0.005)
+  watch: tomato__early_blight              n= 100  1.000 -> 1.000  (+0.000)
+  watch: strawberry__leaf_scorch           n= 111  1.000 -> 1.000  (+0.000)
+
+field_dev per-class accuracy (classes with >= 30 images), sorted by change:
+  tomato__early_blight                     n=  96  0.198 -> 0.115  (-0.083)
+  strawberry__healthy                      n=  86  0.140 -> 0.058  (-0.081)
+  bell_pepper__bacterial_spot              n=  53  0.151 -> 0.075  (-0.075)
+  cherry__powdery_mildew                   n=  31  0.097 -> 0.032  (-0.065)
+  tomato__healthy                          n=  81  0.086 -> 0.025  (-0.062)
+  corn__common_rust                        n=  97  0.124 -> 0.072  (-0.052)
+  potato__early_blight                     n=  71  0.169 -> 0.127  (-0.042)
+  blueberry__healthy                       n= 114  0.149 -> 0.114  (-0.035)
+  soybean__healthy                         n=  88  0.023 -> 0.000  (-0.023)
+  corn__northern_leaf_blight               n= 105  0.067 -> 0.048  (-0.019)
+  apple__black_rot                         n=  47  0.043 -> 0.043  (+0.000)
+  apple__cedar_apple_rust                  n= 112  0.009 -> 0.009  (+0.000)
+  cherry__healthy                          n= 100  0.030 -> 0.030  (+0.000)
+  corn__gray_leaf_spot                     n=  69  0.391 -> 0.391  (+0.000)
+  apple__scab                              n= 107  0.140 -> 0.150  (+0.009)
+  tomato__late_blight                      n=  99  0.475 -> 0.485  (+0.010)
+  tomato__leaf_mold                        n=  86  0.105 -> 0.116  (+0.012)
+  grape__black_rot                         n=  80  0.013 -> 0.025  (+0.013)
+  peach__healthy                           n=  78  0.000 -> 0.013  (+0.013)
+  grape__healthy                           n=  78  0.128 -> 0.141  (+0.013)
+  potato__healthy                          n=  73  0.000 -> 0.014  (+0.014)
+  tomato__mosaic_virus                     n=  65  0.031 -> 0.046  (+0.015)
+  tomato__bacterial_spot                   n=  95  0.021 -> 0.042  (+0.021)
+  apple__healthy                           n= 152  0.020 -> 0.046  (+0.026)
+  potato__late_blight                      n=  84  0.083 -> 0.119  (+0.036)
+  tomato__septoria_leaf_spot               n=  77  0.195 -> 0.234  (+0.039)
+  citrus__huanglongbing                    n=  69  0.000 -> 0.058  (+0.058)
+  tomato__yellow_leaf_curl_virus           n=  63  0.079 -> 0.175  (+0.095)
+  raspberry__healthy                       n=  86  0.081 -> 0.198  (+0.116)
+  squash__powdery_mildew                   n= 106  0.123 -> 0.292  (+0.170)
+  bell_pepper__healthy                     n=  88  0.295 -> 0.477  (+0.182)
+  corn__healthy                            n=  47  0.128 -> 0.489  (+0.362)
+
+most-predicted classes on field knowns (share of predictions, A -> B):
+  strawberry__leaf_scorch                  0.265 -> 0.241
+  tomato__late_blight                      0.165 -> 0.207
+  bell_pepper__healthy                     0.111 -> 0.138
+  corn__healthy                            0.026 -> 0.059
+  corn__gray_leaf_spot                     0.033 -> 0.033
+
+Saved -> ./results/step9/pair_vit_small_patch14_dinov2_s0__vs__vit_small_patch14_dinov2_comp0.5_s0.json
