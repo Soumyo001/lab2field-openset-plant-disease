@@ -5,12 +5,14 @@
 set -euo pipefail
 R=results/_rebuild_check
 mkdir -p "$R"/step4 "$R"/step5
-: > "$R"/timings.txt
-stage() {   # stage <name> <command...> : run, log to $R/<name>.txt, record seconds
+touch "$R"/timings.txt
+stage() {   # stage <name> <command...> : run, log to $R/<name>.txt, record seconds; resumable via $R/<name>.done
   local name=$1; shift; local s=$SECONDS
+  if [[ -f "$R/$name.done" ]]; then echo "=== $name: already done, skipping"; return; fi
   echo "=== $name  ($(date '+%H:%M:%S'))"
   "$@" > "$R/$name.txt" 2>&1
   echo "$name $((SECONDS - s)) s" | tee -a "$R"/timings.txt
+  touch "$R/$name.done"
 }
 stage step2_inventory   python scripts/inventory.py \
     --dataset plantvillage=data/raw/PlantVillage-Dataset/raw/color \
