@@ -37,7 +37,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps
 
-from scripts.near_duplicates import find_pairs, make_montage   # same folder -> reuse, don't copy
+import sys  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # project root, so "scripts." resolves
+from scripts.near_duplicates import find_pairs, make_montage  # noqa: E402  same folder -> reuse, don't copy
 
 SIZE = 64
 SCORE_BINS = [(-1.0, 0.5), (0.5, 0.7), (0.7, 0.8), (0.8, 0.9), (0.9, 0.95), (0.95, 1.01)]
